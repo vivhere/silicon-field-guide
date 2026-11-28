@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silicon Field Guide — Interactive Semiconductor Glossary</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --ink-muted: #57534E;
+      --border: #E5E2DC;
+      --accent: #E85D4A;
+      --accent-soft: #FEF2F0;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .grid-bg {
+      background-image: radial-gradient(#D6D3CD 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .term-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .term-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px -8px rgba(24, 24, 27, 0.12);
+      border-color: #C7C2B8;
+    }
+    .modal-backdrop {
+      background-color: rgba(24, 24, 27, 0.48);
+      backdrop-filter: blur(2px);
+    }
+    @keyframes pulse-flow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .animate-flow {
+      animation: pulse-flow 1.4s ease-in-out infinite;
+    }
+    @keyframes dash-move {
+      to { stroke-dashoffset: -24; }
+    }
+    .signal-line {
+      stroke-dasharray: 6 6;
+      animation: dash-move 0.9s linear infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-[#F8F7F4]/95 backdrop-blur border-b border-[#E5E2DC]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-[#18181B] text-white flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+            <rect x="9" y="9" width="6" height="6"></rect>
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#18181B] leading-tight">Silicon Field Guide</h1>
+          <p class="text-xs text-[#57534E]">Interactive Semiconductor Glossary for Beginners</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- View Mode Switcher -->
+        <div class="inline-flex rounded-lg bg-[#ECEAE4] p-1 border border-[#E5E2DC]" role="tablist" aria-label="View mode">
+          <button id="btnViewGrid" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-[#18181B] shadow-sm transition">
+            Glossary Grid
+          </button>
+          <button id="btnViewFlow" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md text-[#57534E] hover:text-[#18181B] transition">
+            Chip Lifecycle Flow
+          </button>
+        </div>
+
+        <!-- Progress Pill -->
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#E5E2DC]">
+          <span class="text-xs font-medium text-[#57534E]">Explored</span>
+          <span id="progressText" class="font-mono-tech text-xs font-semibold text-[#18181B]">0/12</span>
+          <div class="w-16 h-1.5 bg-[#ECEAE4] rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-[#E85D4A] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Intro Banner -->
+    <section class="mb-6 bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF2F0] text-[#C84332] mb-2">
+          <span>Zero Prior Knowledge Needed</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[#18181B] mb-1.5">
+          Click any term to play with how microchips are designed &amp; built.
+        </h2>
+        <p class="text-sm text-[#57534E] leading-relaxed">
+          Every term opens a short plain-English guide, an everyday analogy, and a live interactive diagram—flip transistor voltages, wire FPGA logic blocks, run lithography steps, or drop defects onto a silicon wafer.
+        </p>
+      </div>
+      <div class="flex flex-wrap sm:flex-nowrap gap-2 shrink-0">
+        <button id="btnStartGuided" type="button" class="px-4 py-2.5 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-white text-sm font-semibold transition flex items-center gap-2">
+          <span>Start at Step 1 (MOSFET)</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <button id="btnResetProgress" type="button" class="px-3 py-2.5 rounded-xl bg-[#F8F7F4] hover:bg-[#ECEAE4] text-[#57534E] text-xs font-semibold border border-[#E5E2DC] transition" title="Reset explored progress">
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- Search & Category Filters (Visible in Grid Mode) -->
+    <section id="filterBar" class="mb-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Search ASIC, Wafer, Lithography, SoC..." class="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-[#E5E2DC] rounded-xl focus:outline-none focus:border-[#18181B] transition" />
+        <button id="btnClearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#78716C] hover:text-[#18181B] px-1.5 py-0.5 rounded">
+          Clear
+        </button>
+      </div>
+
+      <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 1: Glossary Grid -->
+    <section id="gridView">
+      <div id="termsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+      <div id="emptySearchState" class="hidden text-center py-14 bg-white border border-[#E5E2DC] rounded-2xl">
+        <p class="text-base font-semibold text-[#18181B] mb-1">No matching terms found</p>
+        <p class="text-sm text-[#57534E] mb-4">Try clearing your search or switching back to All categories.</p>
+        <button id="btnResetFilters" type="button" class="px-4 py-2 rounded-lg bg-[#18181B] text-white text-xs font-semibold">Show All Terms</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Interactive Chip Lifecycle Flow -->
+    <section id="flowView" class="hidden">
+      <div class="bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <h3 class="text-lg font-bold text-[#18181B]">How a Microchip Goes From Idea to Smartphone</h3>
+            <p class="text-sm text-[#57534E]">Follow the 4 real-world stages of semiconductor engineering. Click any block to launch its interactive lab.</p>
+          </div>
+          <span class="font-mono-tech text-xs text-[#78716C]">SAND &rarr; SILICON &rarr; SYSTEM</span>
+        </div>
+
+        <div id="flowStagesContainer" class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Interactive Term Lab Modal -->
+  <div id="termModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-2 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTermTitle">
+    <div class="bg-white border border-[#E5E2DC] rounded-2xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 border-b border-[#E5E2DC] bg-[#FAF9F6] flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalCategoryBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0"></span>
+          <h2 id="modalTermTitle" class="text-lg sm:text-xl font-bold text-[#18181B] truncate"></h2>
+          <span id="modalFullName" class="hidden md:inline text-sm text-[#57534E] truncate"></span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnPrevTerm" type="button" class="px-2.5 py-1.5 rounded-lg border border-[#E5E2DC] bg-white hover:bg-[#F3F2EE] text-xs font-semibold text-[#18181B] transition" title="Previous term">
+            &larr; Prev
+          </button>
+          <button id="btnNextTerm" type="button" class="px-2.5 py-1.5 rounded-lg border border-[#E5E2DC] bg-white hover:bg-[#F3F2EE] text-xs font-semibold text-[#18181B] transition" title="Next term">
+            Next &rarr;
+          </button>
+          <button id="btnCloseModal" type="button" class="ml-1 w-8 h-8 rounded-lg border border-[#E5E2DC] bg-white hover:bg-[#FEE2E2] hover:text-[#B91C1C] hover:border-[#FCA5A5] flex items-center justify-center text-[#57534E] transition" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <p id="modalFullNameMobile" class="md:hidden text-xs font-medium text-[#57534E] mb-3"></p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left Column: Interactive Visual Lab (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#E85D4A]"></span>
+                <span id="labHeading" class="text-xs font-bold uppercase tracking-wider text-[#57534E]">Interactive Lab</span>
+              </div>
+              <span id="labHint" class="text-[11px] text-[#78716C]">Try clicking or toggling controls below</span>
+            </div>
+
+            <div id="interactiveStage" class="rounded-2xl border border-[#E5E2DC] bg-[#FAF9F6] grid-bg p-4 sm:p-5 min-h-[320px] flex flex-col justify-between">
+              <!-- Term-specific interactive diagram / simulator rendered here -->
+            </div>
+          </div>
+
+          <!-- Right Column: Plain-English Guide + Analogy + Quiz (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <!-- 15-Second Explanation -->
+            <div class="rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#78716C] mb-1.5">In 15 Seconds</h3>
+              <p id="modalExplanation" class="text-sm text-[#18181B] leading-relaxed"></p>
+            </div>
+
+            <!-- Real-World Analogy -->
+            <div class="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#B45309] mb-1">Everyday Analogy</h3>
+              <p id="modalAnalogy" class="text-sm text-[#78350F] leading-relaxed"></p>
+            </div>
+
+            <!-- Where You See It -->
+            <div class="rounded-xl bg-white border border-[#E5E2DC] p-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#78716C] mb-1.5">Where You See It</h3>
+              <p id="modalRealWorld" class="text-sm text-[#44403C] leading-relaxed"></p>
+            </div>
+
+            <!-- Connected Terms -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#78716C] mb-2">How It Connects</h3>
+              <div id="modalRelated" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- 1-Question Quick Check -->
+            <div class="rounded-xl bg-white border border-[#E5E2DC] p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#78716C]">Quick Check</h3>
+                <span id="quizStatusBadge" class="text-[11px] font-semibold"></span>
+              </div>
+              <p id="quizQuestion" class="text-sm font-medium text-[#18181B] mb-2.5"></p>
+              <div id="quizOptions" class="flex flex-col gap-1.5"></div>
+              <p id="quizFeedback" class="hidden mt-2.5 text-xs leading-relaxed p-2.5 rounded-lg"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-[#18181B] text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // CATEGORY METADATA
+      // =========================================================================
+      const CATEGORIES = [
+        { id: 'all', label: 'All Terms', color: '#18181B', bg: '#ECEAE4', text: '#18181B' },
+        { id: 'fundamentals', label: 'Fundamentals & Logic', color: '#4F46E5', bg: '#EEF2FF', text: '#3730A3' },
+        { id: 'design', label: 'Design & Architecture', color: '#0D9488', bg: '#F0FDFA', text: '#115E59' },
+        { id: 'fab', label: 'Manufacturing & Fab', color: '#D97706', bg: '#FFFBEB', text: '#92400E' },
+        { id: 'packaging', label: 'Test & Packaging', color: '#E85D4A', bg: '#FEF2F0', text: '#B91C1C' }
+      ];
+
+      function getCategoryMeta(catId) {
+        return CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+      }
+
+      // =========================================================================
+      // GLOSSARY DATA (10 core user terms + 2 foundational lifecycle bridges)
+      // =========================================================================
+      const TERMS = [
+        {
+          id: 'mosfet',
+          term: 'MOSFET',
+          fullName: 'Metal-Oxide-Semiconductor Field-Effect Transistor',
+          category: 'fundamentals',
+          stage: 1,
+          shortHook: 'A microscopic electronic switch controlled by voltage—billions sit on one chip.',
+          explanation: 'A MOSFET is a tiny three-terminal switch (Source, Gate, Drain) carved into silicon. Applying a small voltage to the Gate creates an electric field that opens a conductive channel, letting current flow from Source to Drain.',
+          analogy: 'Think of a water faucet: turning the handle (Gate voltage) opens the valve so water (electrons) can flow from the pipe (Source) out the spout (Drain).',
+          realWorld: 'Modern smartphone processors pack 15 to 20+ billion MOSFETs onto a fingernail-sized piece of silicon.',
+          related: ['cmos', 'rtl', 'lithography'],
+          labTitle: 'Interactive Gate-Voltage Switch',
+          labHint: 'Drag the Gate Voltage slider past 0.6V to turn the transistor ON',
+          quiz: {
+            question: 'Which terminal acts as the control handle that turns a MOSFET ON or OFF?',
+            options: ['Source', 'Gate', 'Drain'],
+            correct: 1,
+            feedback: 'Right! Voltage on the Gate creates the electric field that forms a channel between Source and Drain.'
+          }
+        },
+        {
+          id: 'cmos',
+          term: 'CMOS',
+          fullName: 'Complementary Metal-Oxide-Semiconductor',
+          category: 'fundamentals',
+          stage: 1,
+          shortHook: 'Pairing two opposite transistors so chips only burn power when switching.',
+          explanation: 'CMOS pairs a PMOS transistor (ON when input is 0) with an NMOS transistor (ON when input is 1). Because one is always OFF in steady state, there is no direct path from power to ground—keeping battery drain remarkably low.',
+          analogy: 'Like an airlock with two doors where one door is always shut—nothing leaks straight through while the system is resting.',
+          realWorld: 'Nearly every digital chip today—CPUs, GPUs, microcontrollers, and camera image sensors—is built using CMOS logic.',
+          related: ['mosfet', 'rtl', 'soc'],
+          labTitle: 'Live CMOS Inverter Simulator',
+          labHint: 'Toggle the input between 0 (LOW) and 1 (HIGH) to watch PMOS & NMOS swap',
+          quiz: {
+            question: 'Why does CMOS logic save so much battery power when idle?',
+            options: [
+              'Both transistors stay ON at the same time',
+              'One transistor is always OFF, blocking static current from VDD to GND',
+              'It runs without any power supply'
+            ],
+            correct: 1,
+            feedback: 'Spot on! Because PMOS and NMOS act as complements, current barely leaks when the input is steady.'
+          }
+        },
+        {
+          id: 'rtl',
+          term: 'RTL',
+          fullName: 'Register-Transfer Level',
+          category: 'design',
+          stage: 2,
+          shortHook: 'Hardware code describing how data moves between registers on each clock tick.',
+          explanation: 'Instead of drawing billions of transistors by hand, engineers write RTL (in languages like Verilog or VHDL). RTL describes digital circuits in terms of registers (memory flip-flops) and the logic operations performed between clock cycles.',
+          analogy: 'Like an assembly-line blueprint: every time the bell rings (clock edge), each station passes its finished part to the next bin (register).',
+          realWorld: 'RTL is the starting source code for almost every ASIC, FPGA, and SoC design team.',
+          related: ['eda', 'fpga', 'asic'],
+          labTitle: 'Clocked Register & Logic Flow',
+          labHint: 'Change inputs A & B, then click Pulse Clock to latch the result',
+          quiz: {
+            question: 'When does a synchronous RTL register update its stored output value?',
+            options: ['Continuously without a clock', 'On the rising edge of the clock signal', 'Only after packaging'],
+            correct: 1,
+            feedback: 'Correct! Registers capture new values cleanly on the clock edge so signals stay synchronized.'
+          }
+        },
+        {
+          id: 'eda',
+          term: 'EDA',
+          fullName: 'Electronic Design Automation',
+          category: 'design',
+          stage: 2,
+          shortHook: 'Specialized software that turns RTL code into a manufacturable chip layout.',
+          explanation: 'EDA tools automate the impossible task of placing and wiring billions of transistors. They translate RTL into logic gates (synthesis), arrange blocks on silicon (floorplanning & placement), connect metal wires (routing), and verify timing and physics.',
+          analogy: 'Think of EDA as a master urban planner + structural inspector that turns a rough city plan into millions of verified streets, pipes, and power lines.',
+          realWorld: 'Major EDA suites from Synopsys, Cadence, and Siemens EDA power virtually all commercial chip design.',
+          related: ['rtl', 'tapeout', 'lithography'],
+          labTitle: '5-Stage RTL-to-GDSII Pipeline',
+          labHint: 'Step through the flow or click Play Flow to watch code become silicon layout',
+          quiz: {
+            question: 'Which EDA step converts RTL code into a netlist of actual logic gates?',
+            options: ['Synthesis', 'Packaging', 'Wafer Dicing'],
+            correct: 0,
+            feedback: 'Yes! Synthesis translates human-written RTL into concrete standard-cell logic gates.'
+          }
+        },
+        {
+          id: 'asic',
+          term: 'ASIC',
+          fullName: 'Application-Specific Integrated Circuit',
+          category: 'design',
+          stage: 2,
+          shortHook: 'A custom chip hardwired for one exact job—maximum speed and efficiency.',
+          explanation: 'An ASIC is designed from scratch for a dedicated task, like accelerating AI math or decoding video. Because it has zero wasted general-purpose overhead, it achieves top speed and low power—but cannot be rewired after manufacturing.',
+          analogy: 'An ASIC is a printed hardcover book: super cheap per copy at scale and fast to read, but you cannot erase and rewrite a chapter.',
+          realWorld: 'Google TPUs, Bitcoin mining chips, automotive radar chips, and Apple Neural Engines are specialized ASICs.',
+          related: ['fpga', 'soc', 'tapeout'],
+          labTitle: 'ASIC vs. General CPU Workload Lab',
+          labHint: 'Pick a workload to compare fixed ASIC pipelines against a general CPU',
+          quiz: {
+            question: 'What is the main trade-off of building a custom ASIC?',
+            options: [
+              'It can be reprogrammed every day in software',
+              'High upfront design cost and fixed hardware, but unmatched efficiency at scale',
+              'It uses no transistors'
+            ],
+            correct: 1,
+            feedback: 'Exactly! ASICs cost millions to design and tape out, so they shine when you need top efficiency or high volume.'
+          }
+        },
+        {
+          id: 'fpga',
+          term: 'FPGA',
+          fullName: 'Field-Programmable Gate Array',
+          category: 'design',
+          stage: 2,
+          shortHook: 'A reconfigurable chip whose hardware logic and wiring you can reprogram anytime.',
+          explanation: 'An FPGA is a grid of programmable logic blocks (LUTs) surrounded by configurable switchboxes. By loading a bitstream file, you literally rewire the physical digital circuits inside—ideal for prototyping ASICs, aerospace, and fast-changing AI/telecom standards.',
+          analogy: 'If an ASIC is a printed book, an FPGA is a LEGO baseboard—you can rebuild the exact hardware circuit again and again.',
+          realWorld: 'Used in 5G base stations, satellite payloads, high-frequency trading, and university hardware security labs.',
+          related: ['asic', 'rtl', 'eda'],
+          labTitle: 'Interactive Programmable Logic Grid',
+          labHint: 'Toggle Inputs A/B and click the LUT gate to reprogram the hardware live',
+          quiz: {
+            question: 'What makes an FPGA fundamentally different from an ASIC?',
+            options: [
+              'Its internal digital hardware can be reconfigured after manufacturing',
+              'It is always smaller than a single transistor',
+              'It cannot run RTL code'
+            ],
+            correct: 0,
+            feedback: 'Correct! Loading a new bitstream rewires the FPGA lookup tables and interconnect switches.'
+          }
+        },
+        {
+          id: 'soc',
+          term: 'SoC',
+          fullName: 'System-on-Chip',
+          category: 'design',
+          stage: 2,
+          shortHook: 'An entire computer—CPU, GPU, AI engine, modem, and memory controller—on one die.',
+          explanation: 'A System-on-Chip integrates multiple specialized subsystems onto a single piece of silicon. Keeping these blocks millimeters apart cuts power consumption, shrinks device size, and allows ultra-fast data sharing.',
+          analogy: 'Instead of separate shops spread across town, an SoC is a compact shopping mall where every department sits under one roof.',
+          realWorld: 'Apple A-series / M-series, Qualcomm Snapdragon, and Raspberry Pi processors are all SoCs.',
+          related: ['asic', 'cmos', 'packaging'],
+          labTitle: 'Interactive SoC Floorplan Explorer',
+          labHint: 'Click any IP block to inspect it, or trigger a real-world smartphone task',
+          quiz: {
+            question: 'Why do smartphones rely on an SoC instead of separate chips for CPU, GPU, and ISP?',
+            options: [
+              'Shorter wire distances mean lower power, faster data transfer, and smaller boards',
+              'Separate chips cannot use CMOS',
+              'SoCs do not require lithography'
+            ],
+            correct: 0,
+            feedback: 'Right! Integrating blocks on one die dramatically saves battery life and board space.'
+          }
+        },
+        {
+          id: 'tapeout',
+          term: 'Tape-Out',
+          fullName: 'Final Design Signoff & Foundry Handoff',
+          category: 'fab',
+          stage: 3,
+          shortHook: 'The milestone when final chip blueprints (GDSII) are frozen and sent to the fab.',
+          explanation: 'Tape-out is the high-stakes finish line of chip design. Once timing, power, and physical layout checks (DRC & LVS) pass with zero errors, the final geometric mask file (GDSII/OASIS) is transmitted to a semiconductor foundry to manufacture photomasks.',
+          analogy: 'Like sending the final proofread manuscript to the printing press—once the plates are made, fixing a typo is very expensive.',
+          realWorld: 'Teams celebrate a successful tape-out because manufacturing masks for leading-edge nodes can cost millions of dollars.',
+          related: ['eda', 'lithography', 'wafer'],
+          labTitle: 'Interactive Signoff & Tape-Out Gate',
+          labHint: 'Run all 4 verification checks to unlock GDSII release to the foundry',
+          quiz: {
+            question: 'What file format is typically sent to the foundry at tape-out?',
+            options: ['MP4 video file', 'GDSII / OASIS geometric layout file', 'Plain text README'],
+            correct: 1,
+            feedback: 'Spot on! GDSII and OASIS describe the exact geometric polygons used to build photomasks.'
+          }
+        },
+        {
+          id: 'wafer',
+          term: 'Wafer',
+          fullName: 'Monocrystalline Silicon Wafer',
+          category: 'fab',
+          stage: 3,
+          shortHook: 'A mirror-smooth circular slice of ultra-pure silicon holding hundreds of chips.',
+          explanation: 'Chips are never fabricated one by one. Foundries grow a giant crystal cylinder (ingot) of 99.9999999% pure silicon, slice it into thin 300mm discs called wafers, and print hundreds of identical chips (dies) side by side before dicing them apart.',
+          analogy: 'Think of a round baking sheet stamped with dozens of square cookies—bigger cookies mean fewer fit, and the round edges leave small scraps.',
+          realWorld: 'Leading-edge fabs (like TSMC, Intel, and Samsung) process 300mm (12-inch) silicon wafers.',
+          related: ['lithography', 'yield', 'packaging'],
+          labTitle: '300mm Wafer Die Calculator',
+          labHint: 'Slide the Die Size to see how chip area changes dies per wafer',
+          quiz: {
+            question: 'What happens to the number of complete chips per 300mm wafer when each die gets larger?',
+            options: [
+              'More dies fit on the wafer',
+              'Fewer dies fit, and more edge area is wasted',
+              'Die size does not affect wafer capacity'
+            ],
+            correct: 1,
+            feedback: 'Exactly! Larger dies reduce total dies per wafer and increase edge-loss around the circular rim.'
+          }
+        },
+        {
+          id: 'lithography',
+          term: 'Lithography',
+          fullName: 'Photolithography (Optical / EUV Patterning)',
+          category: 'fab',
+          stage: 3,
+          shortHook: 'Shining ultraviolet light through a mask to print nanometer-scale circuits on silicon.',
+          explanation: 'Lithography is the heart of chip manufacturing. A wafer is coated with light-sensitive photoresist, exposed to deep or extreme ultraviolet (DUV/EUV) light through a patterned photomask, developed like film, and etched to carve microscopic features.',
+          analogy: 'Like spray-painting through a stencil—except the light wavelength is 13.5 nanometers and the pattern is repeated dozens of layers high.',
+          realWorld: 'ASML EUV lithography machines use 13.5nm light to print features thousands of times thinner than a human hair.',
+          related: ['wafer', 'tapeout', 'yield'],
+          labTitle: '5-Step Photolithography Animator',
+          labHint: 'Click each fab step or press Play Steps to watch silicon get patterned',
+          quiz: {
+            question: 'What is the role of photoresist during photolithography?',
+            options: [
+              'It cools the packaged chip',
+              'It reacts to UV light so the mask pattern can be developed and etched into silicon',
+              'It generates the clock signal'
+            ],
+            correct: 1,
+            feedback: 'Correct! Photoresist acts as the light-sensitive chemical stencil on top of the wafer.'
+          }
+        },
+        {
+          id: 'yield',
+          term: 'Yield',
+          fullName: 'Manufacturing Wafer Yield',
+          category: 'packaging',
+          stage: 4,
+          shortHook: 'The percentage of working chips on a wafer—the number that decides profitability.',
+          explanation: 'Even in ultra-clean fabs, microscopic dust particles or process variations cause defects. Yield is the percentage of dies on a wafer that pass electrical tests. Larger dies are statistically more likely to catch a defect, lowering yield.',
+          analogy: 'If you bake 100 cookies and 12 crack in the oven, your yield is 88%.',
+          realWorld: 'New process nodes often start with lower yield and improve over months of yield-learning until reaching 80–95%+.',
+          related: ['wafer', 'lithography', 'packaging'],
+          labTitle: 'Live Wafer Defect & Yield Simulator',
+          labHint: 'Click "Drop Dust" or drag Defect Count to see how defects impact yield %',
+          quiz: {
+            question: 'If a wafer has 100 dies and 85 pass electrical testing, what is the yield?',
+            options: ['15%', '85%', '100%'],
+            correct: 1,
+            feedback: 'Right! Yield = (Good Dies / Total Dies) × 100 = 85%.'
+          }
+        },
+        {
+          id: 'packaging',
+          term: 'Packaging',
+          fullName: 'Semiconductor IC Packaging & Assembly',
+          category: 'packaging',
+          stage: 4,
+          shortHook: 'The protective armor, heat path, and electrical bridge between a fragile die and a circuit board.',
+          explanation: 'A bare silicon die is thinner than a fingernail and impossibly fragile. Packaging encases the die, routes microscopic pads out to larger solder balls or pins (like BGA), and spreads heat away so the chip can be soldered onto a motherboard.',
+          analogy: 'Think of an astronaut suit: it protects the delicate person inside, manages heat, and provides standardized ports to plug into the spacecraft.',
+          realWorld: 'Advanced packaging (2.5D/3D chiplets, CoWoS) now connects multiple dies together inside one package for AI servers.',
+          related: ['yield', 'wafer', 'soc'],
+          labTitle: 'Interactive Package Cross-Section',
+          labHint: 'Click any layer to inspect its job, or switch Wire-Bond vs Flip-Chip',
+          quiz: {
+            question: 'Which of these is NOT a job of semiconductor packaging?',
+            options: [
+              'Protecting the fragile silicon die',
+              'Dissipating heat and connecting pins to a PCB',
+              'Writing Verilog RTL code'
+            ],
+            correct: 2,
+            feedback: 'Correct! Packaging handles physical protection, thermal management, and electrical connections.'
+          }
+        }
+      ];
+
+      // =========================================================================
+      // APP STATE
+      // =========================================================================
+      const state = {
+        viewMode: 'grid', // 'grid' | 'flow'
+        activeCategory: 'all',
+        searchQuery: '',
+        activeTermId: null,
+        exploredIds: new Set(),
+        quizAnswered: {}, // termId -> selectedOptionIndex
+        activeInterval: null,
+        // Per-lab interactive states
+        labs: {
+          mosfet: { vgs: 0.2 },
+          cmos: { input: 0 },
+          rtl: { a: 3, b: 2, regOut: 0, clockPulse: false, cycle: 0 },
+          eda: { step: 0, playing: false },
+          asic: { workload: 'ai' },
+          fpga: { inA: 1, inB: 0, gate: 'AND', wireA: true, wireB: true },
+          soc: { selectedBlock: 'cpu', scenario: null },
+          tapeout: { timing: false, drc: false, lvs: false, power: false, sent: false },
+          wafer: { dieMm: 22, selectedDie: null },
+          litho: { step: 0, playing: false },
+          yield: { defectCount: 6, seed: 42 },
+          packaging: { style: 'flipchip', selectedLayer: 'die' }
+        }
+      };
+
+      // Load saved explored progress safely
+      try {
+        const saved = localStorage.getItem('sfg_explored_v1');
+        if (saved) {
+          JSON.parse(saved).forEach(id => state.exploredIds.add(id));
+        }
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+
+      function persistExplored() {
+        try {
+          localStorage.setItem('sfg_explored_v1', JSON.stringify(Array.from(state.exploredIds)));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function clearLabTimer() {
+        if (state.activeInterval !== null) {
+          clearInterval(state.activeInterval);
+          state.activeInterval = null;
+        }
+        state.labs.eda.playing = false;
+        state.labs.litho.playing = false;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+      }
+
+      // =========================================================================
+      // MINI CARD SVG PREVIEWS
+      // =========================================================================
+      function getCardMiniSvg(termId) {
+        const icons = {
+          mosfet: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="6" y="24" width="52" height="12" rx="2" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/><rect x="20" y="12" width="24" height="5" rx="1" fill="#4F46E5"/><line x1="32" y1="4" x2="32" y2="12" stroke="#4F46E5" stroke-width="2"/><line x1="14" y1="16" x2="14" y2="24" stroke="#4F46E5" stroke-width="2"/><line x1="50" y1="16" x2="50" y2="24" stroke="#4F46E5" stroke-width="2"/></svg>`,
+          cmos: `<svg viewBox="0 0 64 40" class="w-12 h-8"><circle cx="32" cy="11" r="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.6"/><circle cx="32" cy="29" r="6" fill="#FEF2F0" stroke="#E85D4A" stroke-width="1.6"/><line x1="32" y1="17" x2="32" y2="23" stroke="#18181B" stroke-width="1.6"/><line x1="12" y1="20" x2="26" y2="20" stroke="#18181B" stroke-width="1.6"/><line x1="32" y1="20" x2="52" y2="20" stroke="#18181B" stroke-width="1.6"/></svg>`,
+          rtl: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="8" y="10" width="14" height="20" rx="2" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/><polygon points="27,13 38,20 27,27" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/><rect x="42" y="10" width="14" height="20" rx="2" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/><line x1="22" y1="20" x2="27" y2="20" stroke="#0D9488" stroke-width="1.5"/><line x1="38" y1="20" x2="42" y2="20" stroke="#0D9488" stroke-width="1.5"/></svg>`,
+          eda: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="6" y="12" width="12" height="16" rx="2" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/><rect x="26" y="12" width="12" height="16" rx="2" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/><rect x="46" y="12" width="12" height="16" rx="2" fill="#0D9488"/><path d="M18 20h8M38 20h8" stroke="#0D9488" stroke-width="1.5"/></svg>`,
+          asic: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="14" y="6" width="36" height="28" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/><rect x="20" y="12" width="10" height="16" rx="1.5" fill="#0D9488"/><rect x="33" y="12" width="11" height="7" rx="1.5" fill="#5EEAD4"/><rect x="33" y="21" width="11" height="7" rx="1.5" fill="#99F6E4"/></svg>`,
+          fpga: `<svg viewBox="0 0 64 40" class="w-12 h-8"><g fill="#CCFBF1" stroke="#0D9488" stroke-width="1.3"><rect x="12" y="6" width="10" height="10" rx="1.5"/><rect x="27" y="6" width="10" height="10" rx="1.5"/><rect x="42" y="6" width="10" height="10" rx="1.5"/><rect x="12" y="24" width="10" height="10" rx="1.5"/><rect x="27" y="24" width="10" height="10" rx="1.5"/><rect x="42" y="24" width="10" height="10" rx="1.5"/></g><line x1="10" y1="20" x2="54" y2="20" stroke="#0D9488" stroke-width="1.3" stroke-dasharray="3 2"/></svg>`,
+          soc: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="10" y="4" width="44" height="32" rx="4" fill="#FAF9F6" stroke="#0D9488" stroke-width="1.5"/><rect x="14" y="8" width="16" height="11" rx="1.5" fill="#0D9488"/><rect x="33" y="8" width="17" height="11" rx="1.5" fill="#E85D4A"/><rect x="14" y="22" width="10" height="10" rx="1.5" fill="#4F46E5"/><rect x="27" y="22" width="23" height="10" rx="1.5" fill="#D97706"/></svg>`,
+          tapeout: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="14" y="6" width="36" height="28" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><path d="M23 20l6 6 12-12" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+          wafer: `<svg viewBox="0 0 64 40" class="w-12 h-8"><circle cx="32" cy="20" r="16" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><path d="M22 10v20M32 5v30M42 10v20M17 20h30M21 12h22M21 28h22" stroke="#D97706" stroke-width="1" opacity="0.7"/></svg>`,
+          lithography: `<svg viewBox="0 0 64 40" class="w-12 h-8"><polygon points="24,4 40,4 48,26 16,26" fill="#FEF3C7"/><rect x="18" y="12" width="28" height="4" rx="1" fill="#18181B"/><rect x="24" y="12" width="6" height="4" fill="#FDE68A"/><rect x="35" y="12" width="5" height="4" fill="#FDE68A"/><rect x="12" y="26" width="40" height="9" rx="1.5" fill="#D97706"/></svg>`,
+          yield: `<svg viewBox="0 0 64 40" class="w-12 h-8"><g rx="1.5"><rect x="14" y="7" width="10" height="10" rx="1.5" fill="#10B981"/><rect x="27" y="7" width="10" height="10" rx="1.5" fill="#10B981"/><rect x="40" y="7" width="10" height="10" rx="1.5" fill="#EF4444"/><rect x="14" y="21" width="10" height="10" rx="1.5" fill="#10B981"/><rect x="27" y="21" width="10" height="10" rx="1.5" fill="#10B981"/><rect x="40" y="21" width="10" height="10" rx="1.5" fill="#10B981"/></g></svg>`,
+          packaging: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="14" y="8" width="36" height="6" rx="1.5" fill="#57534E"/><rect x="20" y="14" width="24" height="7" rx="1" fill="#E85D4A"/><rect x="10" y="21" width="44" height="6" rx="1.5" fill="#10B981"/><circle cx="18" cy="31" r="2.5" fill="#A8A29E"/><circle cx="27" cy="31" r="2.5" fill="#A8A29E"/><circle cx="37" cy="31" r="2.5" fill="#A8A29E"/><circle cx="46" cy="31" r="2.5" fill="#A8A29E"/></svg>`
+        };
+        return icons[termId] || '';
+      }
+
+      // =========================================================================
+      // RENDER HEADER PROGRESS & CATEGORY PILLS
+      // =========================================================================
+      function updateProgressUI() {
+        const count = state.exploredIds.size;
+        const total = TERMS.length;
+        const pct = Math.round((count / total) * 100);
+        document.getElementById('progressText').textContent = `${count}/${total}`;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+      }
+
+      function renderCategoryPills() {
+        const container = document.getElementById('categoryPills');
+        container.innerHTML = '';
+        CATEGORIES.forEach(cat => {
+          const isActive = state.activeCategory === cat.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive
+            ? 'px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-[#18181B] text-white transition shrink-0'
+            : 'px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap bg-white text-[#57534E] border border-[#E5E2DC] hover:border-[#18181B] hover:text-[#18181B] transition shrink-0';
+          btn.textContent = cat.label;
+          btn.addEventListener('click', () => {
+            state.activeCategory = cat.id;
+            renderCategoryPills();
+            renderTermsGrid();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // =========================================================================
+      // RENDER GLOSSARY GRID
+      // =========================================================================
+      function getFilteredTerms() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return TERMS.filter(t => {
+          const catOk = state.activeCategory === 'all' || t.category === state.activeCategory;
+          if (!catOk) return false;
+          if (!q) return true;
+          return (
+            t.term.toLowerCase().includes(q) ||
+            t.fullName.toLowerCase().includes(q) ||
+            t.shortHook.toLowerCase().includes(q) ||
+            t.explanation.toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderTermsGrid() {
+        const grid = document.getElementById('termsGrid');
+        const empty = document.getElementById('emptySearchState');
+        const filtered = getFilteredTerms();
+
+        grid.innerHTML = '';
+        if (filtered.length === 0) {
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        filtered.forEach(item => {
+          const cat = getCategoryMeta(item.category);
+          const explored = state.exploredIds.has(item.id);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'term-card text-left bg-white border border-[#E5E2DC] rounded-2xl p-5 flex flex-col justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-[#18181B]';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="p-2 rounded-xl bg-[#FAF9F6] border border-[#ECEAE4]">
+                  ${getCardMiniSvg(item.id)}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${explored ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">Explored</span>' : ''}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background:${cat.bg};color:${cat.text};">${cat.label.split(' ')[0]}</span>
+                </div>
+              </div>
+              <h3 class="text-lg font-bold text-[#18181B] tracking-tight">${item.term}</h3>
+              <p class="text-[11px] font-medium text-[#78716C] mb-2">${item.fullName}</p>
+              <p class="text-sm text-[#44403C] leading-snug">${item.shortHook}</p>
+            </div>
+            <div class="pt-3 border-t border-[#F1EFEA] flex items-center justify-between text-xs font-semibold text-[#18181B]">
+              <span class="text-[#E85D4A]">Open Interactive Lab</span>
+              <span aria-hidden="true">&rarr;</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openTermModal(item.id));
+          grid.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // RENDER CHIP LIFECYCLE FLOW VIEW
+      // =========================================================================
+      function renderFlowView() {
+        const container = document.getElementById('flowStagesContainer');
+        const stages = [
+          { num: 1, title: '1. Physics & Logic', sub: 'Microscopic switches', cat: 'fundamentals' },
+          { num: 2, title: '2. Design & Architecture', sub: 'Code to chip blueprints', cat: 'design' },
+          { num: 3, title: '3. Fab & Manufacturing', sub: 'Printing on silicon', cat: 'fab' },
+          { num: 4, title: '4. Test & Packaging', sub: 'Ready for devices', cat: 'packaging' }
+        ];
+
+        container.innerHTML = '';
+        stages.forEach((st, idx) => {
+          const cat = getCategoryMeta(st.cat);
+          const stageTerms = TERMS.filter(t => t.stage === st.num);
+          const col = document.createElement('div');
+          col.className = 'rounded-2xl border border-[#E5E2DC] bg-[#FAF9F6] p-4 flex flex-col gap-3 relative';
+          col.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-[#18181B]">${st.title}</h4>
+                <p class="text-xs text-[#78716C]">${st.sub}</p>
+              </div>
+              <span class="w-3 h-3 rounded-full shrink-0" style="background:${cat.color};"></span>
+            </div>
+            <div class="flex flex-col gap-2" data-stage-list="${st.num}"></div>
+            ${idx < stages.length - 1 ? '<div class="hidden md:flex items-center justify-center absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-[#E5E2DC] text-xs font-bold text-[#78716C]">&rarr;</div>' : ''}
+          `;
+          const listEl = col.querySelector(`[data-stage-list="${st.num}"]`);
+          stageTerms.forEach(item => {
+            const explored = state.exploredIds.has(item.id);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left p-3 rounded-xl bg-white border border-[#E5E2DC] hover:border-[#18181B] transition flex items-center justify-between gap-2';
+            btn.innerHTML = `
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-bold text-[#18181B]">${item.term}</span>
+                  ${explored ? '<span class="text-[10px] text-[#059669] font-bold">&#10003;</span>' : ''}
+                </div>
+                <p class="text-[11px] text-[#57534E] truncate">${item.shortHook}</p>
+              </div>
+              <span class="text-xs font-semibold text-[#E85D4A] shrink-0">Lab &rarr;</span>
+            `;
+            btn.addEventListener('click', () => openTermModal(item.id));
+            listEl.appendChild(btn);
+          });
+          container.appendChild(col);
+        });
+      }
+
+      // =========================================================================
+      // VIEW SWITCHING
+      // =========================================================================
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        const gridView = document.getElementById('gridView');
+        const flowView = document.getElementById('flowView');
+        const filterBar = document.getElementById('filterBar');
+        const btnGrid = document.getElementById('btnViewGrid');
+        const btnFlow = document.getElementById('btnViewFlow');
+
+        if (mode === 'grid') {
+          gridView.classList.remove('hidden');
+          filterBar.classList.remove('hidden');
+          flowView.classList.add('hidden');
+          btnGrid.className = 'px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-[#18181B] shadow-sm transition';
+          btnFlow.className = 'px-3 py-1.5 text-xs font-semibold rounded-md text-[#57534E] hover:text-[#18181B] transition';
+        } else {
+          gridView.classList.add('hidden');
+          filterBar.classList.add('hidden');
+          flowView.classList.remove('hidden');
+          btnFlow.className = 'px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-[#18181B] shadow-sm transition';
+          btnGrid.className = 'px-3 py-1.5 text-xs font-semibold rounded-md text-[#57534E] hover:text-[#18181B] transition';
+          renderFlowView();
+        }
+      }
+
+      // =========================================================================
+      // MODAL OPEN / CLOSE / RENDER
+      // =========================================================================
+      function openTermModal(termId) {
+        const term = TERMS.find(t => t.id === termId);
+        if (!term) return;
+
+        clearLabTimer();
+        state.activeTermId = termId;
+        state.exploredIds.add(termId);
+        persistExplored();
+        updateProgressUI();
+        renderTermsGrid();
+        if (state.viewMode === 'flow') renderFlowView();
+
+        const cat = getCategoryMeta(term.category);
+        const badge = document.getElementById('modalCategoryBadge');
+        badge.textContent = cat.label;
+        badge.style.backgroundColor = cat.bg;
+        badge.style.color = cat.text;
+
+        document.getElementById('modalTermTitle').textContent = term.term;
+        document.getElementById('modalFullName').textContent = `— ${term.fullName}`;
+        document.getElementById('modalFullNameMobile').textContent = term.fullName;
+        document.getElementById('labHeading').textContent = term.labTitle;
+        document.getElementById('labHint').textContent = term.labHint;
+
+        document.getElementById('modalExplanation').textContent = term.explanation;
+        document.getElementById('modalAnalogy').textContent = term.analogy;
+        document.getElementById('modalRealWorld').textContent = term.realWorld;
+
+        // Related term chips
+        const relContainer = document.getElementById('modalRelated');
+        relContainer.innerHTML = '';
+        term.related.forEach(relId => {
+          const relObj = TERMS.find(t => t.id === relId);
+          if (!relObj) return;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'px-3 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-[#18181B] hover:text-white border border-[#E5E2DC] text-xs font-semibold text-[#18181B] transition';
+          chip.textContent = `${relObj.term} →`;
+          chip.addEventListener('click', () => openTermModal(relId));
+          relContainer.appendChild(chip);
+        });
+
+        renderQuiz(term);
+        renderInteractiveLab(term.id);
+
+        document.getElementById('termModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeTermModal() {
+        clearLabTimer();
+        state.activeTermId = null;
+        document.getElementById('termModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function navigateTerm(delta) {
+        if (!state.activeTermId) return;
+        const idx = TERMS.findIndex(t => t.id === state.activeTermId);
+        const nextIdx = (idx + delta + TERMS.length) % TERMS.length;
+        openTermModal(TERMS[nextIdx].id);
+      }
+
+      function renderQuiz(term) {
+        const qEl = document.getElementById('quizQuestion');
+        const optsEl = document.getElementById('quizOptions');
+        const fbEl = document.getElementById('quizFeedback');
+        const badgeEl = document.getElementById('quizStatusBadge');
+
+        qEl.textContent = term.quiz.question;
+        optsEl.innerHTML = '';
+        const chosen = state.quizAnswered[term.id];
+
+        if (chosen === undefined) {
+          badgeEl.textContent = '';
+          fbEl.classList.add('hidden');
+        } else {
+          const isCorrect = chosen === term.quiz.correct;
+          badgeEl.textContent = isCorrect ? 'Correct!' : 'Try again';
+          badgeEl.className = isCorrect ? 'text-[11px] font-semibold text-[#059669]' : 'text-[11px] font-semibold text-[#DC2626]';
+          fbEl.textContent = isCorrect ? term.quiz.feedback : 'Not quite—check the interactive diagram on the left and try another choice.';
+          fbEl.className = isCorrect
+            ? 'mt-2.5 text-xs leading-relaxed p-2.5 rounded-lg bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]'
+            : 'mt-2.5 text-xs leading-relaxed p-2.5 rounded-lg bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]';
+          fbEl.classList.remove('hidden');
+        }
+
+        term.quiz.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'text-left px-3 py-2 rounded-lg border text-xs font-medium transition ';
+          if (chosen === idx) {
+            cls += idx === term.quiz.correct
+              ? 'bg-[#ECFDF5] border-[#10B981] text-[#065F46]'
+              : 'bg-[#FEF2F2] border-[#EF4444] text-[#991B1B]';
+          } else {
+            cls += 'bg-[#FAF9F6] border-[#E5E2DC] text-[#18181B] hover:border-[#18181B]';
+          }
+          btn.className = cls;
+          btn.textContent = optText;
+          btn.addEventListener('click', () => {
+            state.quizAnswered[term.id] = idx;
+            renderQuiz(term);
+          });
+          optsEl.appendChild(btn);
+        });
+      }
+
+      // =========================================================================
+      // INTERACTIVE LABS (12 CUSTOM SIMULATORS & DIAGRAMS)
+      // =========================================================================
+      function renderInteractiveLab(termId) {
+        const stage = document.getElementById('interactiveStage');
+        stage.innerHTML = '';
+
+        switch (termId) {
+          case 'mosfet': renderMosfetLab(stage); break;
+          case 'cmos': renderCmosLab(stage); break;
+          case 'rtl': renderRtlLab(stage); break;
+          case 'eda': renderEdaLab(stage); break;
+          case 'asic': renderAsicLab(stage); break;
+          case 'fpga': renderFpgaLab(stage); break;
+          case 'soc': renderSocLab(stage); break;
+          case 'tapeout': renderTapeoutLab(stage); break;
+          case 'wafer': renderWaferLab(stage); break;
+          case 'lithography': renderLithoLab(stage); break;
+          case 'yield': renderYieldLab(stage); break;
+          case 'packaging': renderPackagingLab(stage); break;
+        }
+      }
+
+      // 1. MOSFET LAB
+      function renderMosfetLab(stage) {
+        const vgs = state.labs.mosfet.vgs;
+        const isOn = vgs >= 0.6;
+        const channelOpacity = isOn ? Math.min(1, (vgs - 0.5) * 1.4) : 0;
+
+        stage.innerHTML = `
+          <div class="w-full">
+            <svg viewBox="0 0 420 220" class="w-full h-auto bg-white rounded-xl border border-[#E5E2DC]">
+              <!-- Substrate -->
+              <rect x="40" y="110" width="340" height="86" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="210" y="176" text-anchor="middle" font-size="11" fill="#64748B" font-family="JetBrains Mono">P-Type Silicon Substrate</text>
+
+              <!-- Source & Drain N+ Wells -->
+              <rect x="64" y="110" width="76" height="36" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+              <text x="102" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#1E40AF">N+ Source</text>
+
+              <rect x="280" y="110" width="76" height="36" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+              <text x="318" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#1E40AF">N+ Drain</text>
+
+              <!-- Conductive Channel -->
+              <rect x="140" y="111" width="140" height="16" fill="#3B82F6" opacity="${channelOpacity.toFixed(2)}"/>
+              ${isOn ? `<line x1="115" y1="119" x2="305" y2="119" stroke="#FFFFFF" stroke-width="3" class="signal-line"/>` : ''}
+
+              <!-- Oxide Layer -->
+              <rect x="144" y="96" width="132" height="14" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+              <text x="210" y="106" text-anchor="middle" font-size="9" fill="#92400E" font-family="JetBrains Mono">Insulating Oxide</text>
+
+              <!-- Gate Metal -->
+              <rect x="150" y="72" width="120" height="24" rx="3" fill="${isOn ? '#4F46E5' : '#475569'}"/>
+              <text x="210" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">GATE (${vgs.toFixed(1)}V)</text>
+
+              <!-- Terminals -->
+              <line x1="102" y1="54" x2="102" y2="110" stroke="#18181B" stroke-width="2.5"/>
+              <circle cx="102" cy="50" r="5" fill="#18181B"/>
+              <text x="102" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#18181B">Source</text>
+
+              <line x1="210" y1="36" x2="210" y2="72" stroke="${isOn ? '#4F46E5' : '#18181B'}" stroke-width="2.5"/>
+              <circle cx="210" cy="32" r="5" fill="${isOn ? '#4F46E5' : '#18181B'}"/>
+              <text x="210" y="21" text-anchor="middle" font-size="11" font-weight="600" fill="${isOn ? '#4F46E5' : '#18181B'}">Gate Control</text>
+
+              <line x1="318" y1="54" x2="318" y2="110" stroke="#18181B" stroke-width="2.5"/>
+              <circle cx="318" cy="50" r="5" fill="#18181B"/>
+              <text x="318" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#18181B">Drain</text>
+
+              <!-- Status Pill -->
+              <rect x="135" y="136" width="150" height="22" rx="11" fill="${isOn ? '#ECFDF5' : '#FEF2F2'}" stroke="${isOn ? '#10B981' : '#F87171'}"/>
+              <text x="210" y="151" text-anchor="middle" font-size="10.5" font-weight="600" fill="${isOn ? '#047857' : '#B91C1C'}">
+                ${isOn ? 'CHANNEL OPEN — CURRENT ON' : 'CHANNEL CLOSED — OFF'}
+              </text>
+            </svg>
+          </div>
+          <div class="mt-4 bg-white border border-[#E5E2DC] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex-1">
+              <div class="flex items-center justify-between mb-1">
+                <label for="mosfetSlider" class="text-xs font-semibold text-[#18181B]">Gate Voltage (Vgs)</label>
+                <span class="font-mono-tech text-xs font-bold ${isOn ? 'text-[#4F46E5]' : 'text-[#78716C]'}">${vgs.toFixed(1)}V (Threshold: 0.6V)</span>
+              </div>
+              <input id="mosfetSlider" type="range" min="0" max="1.2" step="0.1" value="${vgs}" class="w-full accent-[#4F46E5]" />
+            </div>
+            <button id="mosfetQuickToggle" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#18181B] text-white shrink-0">
+              ${isOn ? 'Turn OFF (0.0V)' : 'Turn ON (1.0V)'}
+            </button>
+          </div>
+        `;
+
+        stage.querySelector('#mosfetSlider').addEventListener('input', e => {
+          state.labs.mosfet.vgs = parseFloat(e.target.value);
+          renderMosfetLab(stage);
+        });
+        stage.querySelector('#mosfetQuickToggle').addEventListener('click', () => {
+          state.labs.mosfet.vgs = isOn ? 0.0 : 1.0;
+          renderMosfetLab(stage);
+        });
+      }
+
+      // 2. CMOS INVERTER LAB
+      function renderCmosLab(stage) {
+        const inp = state.labs.cmos.input; // 0 or 1
+        const out = inp === 0 ? 1 : 0;
+        const pmosOn = inp === 0;
+        const nmosOn = inp === 1;
+
+        stage.innerHTML = `
+          <div class="w-full">
+            <svg viewBox="0 0 420 230" class="w-full h-auto bg-white rounded-xl border border-[#E5E2DC]">
+              <!-- VDD Rail -->
+              <line x1="150" y1="26" x2="270" y2="26" stroke="#E85D4A" stroke-width="3"/>
+              <text x="210" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#E85D4A" font-family="JetBrains Mono">VDD (1.0V / Logic 1)</text>
+              <line x1="210" y1="26" x2="210" y2="54" stroke="${pmosOn ? '#E85D4A' : '#CBD5E1'}" stroke-width="3"/>
+
+              <!-- PMOS Block -->
+              <rect x="155" y="54" width="110" height="44" rx="8" fill="${pmosOn ? '#ECFDF5' : '#F8FAFC'}" stroke="${pmosOn ? '#10B981' : '#94A3B8'}" stroke-width="2"/>
+              <text x="210" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#18181B">PMOS</text>
+              <text x="210" y="89" text-anchor="middle" font-size="10" font-weight="600" fill="${pmosOn ? '#059669' : '#64748B'}">${pmosOn ? 'ON (Closed Switch)' : 'OFF (Open Switch)'}</text>
+
+              <!-- Middle Output Node -->
+              <line x1="210" y1="98" x2="210" y2="134" stroke="${out === 1 ? '#E85D4A' : '#2563EB'}" stroke-width="3"/>
+              <line x1="210" y1="116" x2="336" y2="116" stroke="${out === 1 ? '#E85D4A' : '#2563EB'}" stroke-width="3" class="signal-line"/>
+              <circle cx="210" cy="116" r="5" fill="#18181B"/>
+
+              <!-- Output Badge -->
+              <rect x="336" y="98" width="66" height="36" rx="8" fill="${out === 1 ? '#FEF2F0' : '#EFF6FF'}" stroke="${out === 1 ? '#E85D4A' : '#2563EB'}" stroke-width="2"/>
+              <text x="369" y="113" text-anchor="middle" font-size="9" font-weight="600" fill="#57534E">OUTPUT</text>
+              <text x="369" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="${out === 1 ? '#C84332' : '#1D4ED8'}" font-family="JetBrains Mono">${out}</text>
+
+              <!-- NMOS Block -->
+              <rect x="155" y="134" width="110" height="44" rx="8" fill="${nmosOn ? '#ECFDF5' : '#F8FAFC'}" stroke="${nmosOn ? '#10B981' : '#94A3B8'}" stroke-width="2"/>
+              <text x="210" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#18181B">NMOS</text>
+              <text x="210" y="169" text-anchor="middle" font-size="10" font-weight="600" fill="${nmosOn ? '#059669' : '#64748B'}">${nmosOn ? 'ON (Closed Switch)' : 'OFF (Open Switch)'}</text>
+
+              <!-- GND Rail -->
+              <line x1="210" y1="178" x2="210" y2="204" stroke="${nmosOn ? '#2563EB' : '#CBD5E1'}" stroke-width="3"/>
+              <line x1="175" y1="204" x2="245" y2="204" stroke="#2563EB" stroke-width="3"/>
+              <text x="210" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#2563EB" font-family="JetBrains Mono">GND (0V / Logic 0)</text>
+
+              <!-- Input Wires -->
+              <rect x="18" y="98" width="66" height="36" rx="8" fill="${inp === 1 ? '#FEF2F0' : '#EFF6FF'}" stroke="${inp === 1 ? '#E85D4A' : '#2563EB'}" stroke-width="2"/>
+              <text x="51" y="113" text-anchor="middle" font-size="9" font-weight="600" fill="#57534E">INPUT</text>
+              <text x="51" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="${inp === 1 ? '#C84332' : '#1D4ED8'}" font-family="JetBrains Mono">${inp}</text>
+              <path d="M84 116 H120 V76 H155 M120 116 V156 H155" fill="none" stroke="#18181B" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="mt-4 bg-white border border-[#E5E2DC] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-[#44403C]">
+              <span class="font-semibold text-[#18181B]">Static Power Draw:</span>
+              <span class="font-mono-tech text-[#059669] font-bold ml-1">~0 nW</span>
+              <span class="block text-[11px] text-[#78716C]">${pmosOn ? 'PMOS pulls Output UP to 1; NMOS blocks GND.' : 'NMOS pulls Output DOWN to 0; PMOS blocks VDD.'}</span>
+            </div>
+            <button id="cmosToggleBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#18181B] hover:bg-[#27272A] text-white transition">
+              Flip Input to ${inp === 0 ? '1 (HIGH)' : '0 (LOW)'}
+            </button>
+          </div>
+        `;
+
+        stage.querySelector('#cmosToggleBtn').addEventListener('click', () => {
+          state.labs.cmos.input = inp === 0 ? 1 : 0;
+          renderCmosLab(stage);
+        });
+      }
+
+      // 3. RTL CLOCKED REGISTER LAB
+      function renderRtlLab(stage) {
+        const s = state.labs.rtl;
+        const sum = s.a + s.b;
+        const pendingDiff = sum !== s.regOut;
+
+        stage.innerHTML = `
+          <div class="w-full space-y-3">
+            <svg viewBox="0 0 420 175" class="w-full h-auto bg-white rounded-xl border border-[#E5E2DC]">
+              <!-- Inputs -->
+              <rect x="14" y="28" width="66" height="34" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+              <text x="47" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="#115E59" font-family="JetBrains Mono">A = ${s.a}</text>
+
+              <rect x="14" y="88" width="66" height="34" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+              <text x="47" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#115E59" font-family="JetBrains Mono">B = ${s.b}</text>
+
+              <!-- Wires to Combinational Adder -->
+              <path d="M80 45 H110 V64 H126 M80 105 H110 V86 H126" fill="none" stroke="#0D9488" stroke-width="2"/>
+
+              <!-- Combinational Logic Block -->
+              <rect x="126" y="42" width="90" height="66" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+              <text x="171" y="66" text-anchor="middle" font-size="10" font-weight="600" fill="#115E59">LOGIC</text>
+              <text x="171" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B" font-family="JetBrains Mono">A + B = ${sum}</text>
+
+              <!-- Wire to Flip-Flop Register -->
+              <line x1="216" y1="75" x2="256" y2="75" stroke="${pendingDiff ? '#E85D4A' : '#0D9488'}" stroke-width="2.5" class="${pendingDiff ? 'signal-line' : ''}"/>
+
+              <!-- Register (Flip-Flop) -->
+              <rect x="256" y="34" width="84" height="86" rx="8" fill="${s.clockPulse ? '#FEF2F0' : '#FAF9F6'}" stroke="${s.clockPulse ? '#E85D4A' : '#18181B'}" stroke-width="2"/>
+              <text x="298" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#57534E">REGISTER</text>
+              <text x="298" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#18181B" font-family="JetBrains Mono">${s.regOut}</text>
+              <polygon points="288,120 298,108 308,120" fill="none" stroke="#18181B" stroke-width="1.6"/>
+              <text x="298" y="148" text-anchor="middle" font-size="10" font-weight="600" fill="#E85D4A" font-family="JetBrains Mono">CLK Cycle #${s.cycle}</text>
+              <line x1="298" y1="120" x2="298" y2="136" stroke="#E85D4A" stroke-width="2"/>
+
+              <!-- Output -->
+              <line x1="340" y1="75" x2="366" y2="75" stroke="#18181B" stroke-width="2.5"/>
+              <rect x="366" y="57" width="42" height="36" rx="6" fill="#18181B"/>
+              <text x="387" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="JetBrains Mono">${s.regOut}</text>
+            </svg>
+
+            <!-- Live Verilog RTL Snippet -->
+            <div class="rounded-xl bg-[#18181B] text-[#E4E4E7] p-3 font-mono-tech text-xs leading-relaxed">
+              <div class="${s.clockPulse ? 'text-[#FDE047]' : 'text-[#A1A1AA]'}">always @(posedge clk) begin</div>
+              <div class="pl-4 ${pendingDiff ? 'text-[#FCA5A5]' : 'text-[#6EE7B7]'}">reg_out &lt;= A + B; <span class="text-[#71717A]">// waiting: ${sum}, latched: ${s.regOut}</span></div>
+              <div class="text-[#A1A1AA]">end</div>
+            </div>
+          </div>
+
+          <div class="mt-3 bg-white border border-[#E5E2DC] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold">A:</span>
+                <button id="rtlDecA" type="button" class="w-7 h-7 rounded bg-[#F3F2EE] font-bold text-xs">-</button>
+                <span class="font-mono-tech text-xs font-bold w-4 text-center">${s.a}</span>
+                <button id="rtlIncA" type="button" class="w-7 h-7 rounded bg-[#F3F2EE] font-bold text-xs">+</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold">B:</span>
+                <button id="rtlDecB" type="button" class="w-7 h-7 rounded bg-[#F3F2EE] font-bold text-xs">-</button>
+                <span class="font-mono-tech text-xs font-bold w-4 text-center">${s.b}</span>
+                <button id="rtlIncB" type="button" class="w-7 h-7 rounded bg-[#F3F2EE] font-bold text-xs">+</button>
+              </div>
+            </div>
+            <button id="rtlPulseBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[#E85D4A] hover:bg-[#D64B38] text-white transition">
+              Pulse Clock (&uarr; Edge)
+            </button>
+          </div>
+        `;
+
+        stage.querySelector('#rtlDecA').addEventListener('click', () => { s.a = Math.max(0, s.a - 1); s.clockPulse = false; renderRtlLab(stage); });
+        stage.querySelector('#rtlIncA').addEventListener('click', () => { s.a = Math.min(9, s.a + 1); s.clockPulse = false; renderRtlLab(stage); });
+        stage.querySelector('#rtlDecB').addEventListener('click', () => { s.b = Math.max(0, s.b - 1); s.clockPulse = false; renderRtlLab(stage); });
+        stage.querySelector('#rtlIncB').addEventListener('click', () => { s.b = Math.min(9, s.b + 1); s.clockPulse = false; renderRtlLab(stage); });
+        stage.querySelector('#rtlPulseBtn').addEventListener('click', () => {
+          s.regOut = s.a + s.b;
+          s.cycle += 1;
+          s.clockPulse = true;
+          renderRtlLab(stage);
+        });
+      }
+
+      // 4. EDA PIPELINE STEPPER
+      function renderEdaLab(stage) {
+        const steps = [
+          { name: '1. Synthesis', desc: 'Translates Verilog RTL into thousands of standard logic gates (AND, OR, Flip-Flops).' },
+          { name: '2. Floorplan', desc: 'Divides the silicon die into neighborhoods for CPU, memory macros, and power rings.' },
+          { name: '3. Placement', desc: 'Places every logic gate onto rows while minimizing wire length and congestion.' },
+          { name: '4. Routing', desc: 'Draws multi-layer microscopic copper metal tracks connecting every single pin.' },
+          { name: '5. Signoff', desc: 'Checks timing, power, and physical spacing rules (DRC/LVS) before tape-out.' }
+        ];
+        const cur = state.labs.eda.step;
+
+        let visualSvg = '';
+        if (cur === 0) {
+          visualSvg = `
+            <rect x="24" y="45" width="110" height="90" rx="8" fill="#18181B"/>
+            <text x="79" y="75" text-anchor="middle" font-size="10" fill="#6EE7B7" font-family="JetBrains Mono">if (en)</text>
+            <text x="79" y="95" text-anchor="middle" font-size="10" fill="#6EE7B7" font-family="JetBrains Mono">  y &lt;= a &amp; b;</text>
+            <path d="M142 90 H194" stroke="#0D9488" stroke-width="2.5" class="signal-line"/>
+            <rect x="206" y="40" width="76" height="40" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="244" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#115E59">AND Gate</text>
+            <rect x="206" y="100" width="76" height="40" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="244" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#115E59">MUX Gate</text>
+            <rect x="312" y="68" width="84" height="44" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+            <text x="354" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#115E59">Flip-Flop</text>
+            <path d="M282 60 H297 V90 H312 M282 120 H297 V90" fill="none" stroke="#0D9488" stroke-width="1.8"/>
+          `;
+        } else if (cur === 1) {
+          visualSvg = `
+            <rect x="70" y="18" width="280" height="148" rx="8" fill="#FAF9F6" stroke="#18181B" stroke-width="2"/>
+            <rect x="86" y="34" width="110" height="58" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="141" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">SRAM Macro</text>
+            <rect x="210" y="34" width="124" height="116" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+            <text x="272" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#115E59">Logic Core Area</text>
+            <rect x="86" y="102" width="110" height="48" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+            <text x="141" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">I/O &amp; Power</text>
+          `;
+        } else if (cur === 2) {
+          let cells = '';
+          for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 8; c++) {
+              const fill = (r + c) % 3 === 0 ? '#0D9488' : '#5EEAD4';
+              cells += `<rect x="${216 + c * 14}" y="${44 + r * 26}" width="11" height="18" rx="1.5" fill="${fill}"/>`;
+            }
+          }
+          visualSvg = `
+            <rect x="70" y="18" width="280" height="148" rx="8" fill="#FAF9F6" stroke="#18181B" stroke-width="2"/>
+            <rect x="86" y="34" width="110" height="58" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="141" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#1E40AF">SRAM Macro</text>
+            <rect x="86" y="102" width="110" height="48" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+            <text x="141" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">I/O &amp; Power</text>
+            ${cells}
+          `;
+        } else if (cur === 3) {
+          let wires = '';
+          for (let i = 0; i < 6; i++) {
+            wires += `<path d="M196 ${46 + i * 18} H${230 + i * 16} V${138 - i * 12} H330" fill="none" stroke="${i % 2 === 0 ? '#E85D4A' : '#2563EB'}" stroke-width="2" opacity="0.85"/>`;
+          }
+          visualSvg = `
+            <rect x="70" y="18" width="280" height="148" rx="8" fill="#FAF9F6" stroke="#18181B" stroke-width="2"/>
+            <rect x="86" y="34" width="110" height="58" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+            <rect x="86" y="102" width="110" height="48" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+            <rect x="210" y="34" width="124" height="116" rx="4" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2"/>
+            ${wires}
+          `;
+        } else {
+          visualSvg = `
+            <rect x="70" y="18" width="280" height="148" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+            <circle cx="210" cy="76" r="28" fill="#10B981"/>
+            <path d="M196 76 l10 10 l18 -20" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="210" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">DRC: 0 Errors &bull; LVS: Clean &bull; Timing: Met</text>
+            <text x="210" y="148" text-anchor="middle" font-size="10.5" fill="#047857" font-family="JetBrains Mono">GDSII READY FOR FOUNDRY</text>
+          `;
+        }
+
+        stage.innerHTML = `
+          <div class="w-full space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${steps.map((st, idx) => `
+                <button type="button" data-eda-step="${idx}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${idx === cur ? 'bg-[#18181B] text-white border-[#18181B]' : 'bg-white text-[#57534E] border-[#E5E2DC] hover:border-[#18181B]'}">
+                  ${st.name}
+                </button>
+              `).join('')}
+            </div>
+
+            <svg viewBox="0 0 420 184" class="w-full h-auto bg-white rounded-xl border border-[#E5E2DC]">
+              ${visualSvg}
+            </svg>
+          </div>
+
+          <div class="mt-3 bg-white border border-[#E5E2DC] rounded-xl p-3 flex items-center justify-between gap-3">
+            <p class="text-xs text-[#44403C] leading-snug"><strong class="text-[#18181B]">${steps[cur].name}:</strong> ${steps[cur].desc}</p>
+            <button id="edaPlayBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0D9488] text-white shrink-0">
+              ${state.labs.eda.playing ? 'Pause' : 'Play Flow'}
+            </button>
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-eda-step]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            clearLabTimer();
+            state.labs.eda.step = parseInt(btn.getAttribute('data-eda-step'), 10);
+            renderEdaLab(stage);
+          });
+        });
+
+        stage.querySelector('#edaPlayBtn').addEventListener('click', () => {
+          if (state.labs.eda.playing) {
+            clearLabTimer();
+            renderEdaLab(stage);
+          } else {
+            clearLabTimer();
+            state.labs.eda.playing = true;
+            renderEdaLab(stage);
+            state.activeInterval = setInterval(() => {
+              state.labs.eda.step = (state.labs.eda.step + 1) % steps.length;
+              renderEdaLab(stage);
+            }, 1500);
+          }
+        });
+      }
+
+      // 5. ASIC VS GENERAL CPU LAB
+      function renderAsicLab(stage) {
+        const modes = {
+          ai: { label: 'AI Matrix Math', asicSpeed: 96, cpuSpeed: 24, asicPower: 18, cpuPower: 85, note: 'Dedicated systolic matrix arrays compute thousands of multiply-adds per cycle.' },
+          video: { label: '4K Video Decode', asicSpeed: 92, cpuSpeed: 35, asicPower: 14, cpuPower: 78, note: 'Fixed video-codec blocks play 4K video smoothly without draining phone battery.' },
+          crypto: { label: 'SHA-256 Hashing', asicSpeed: 99, cpuSpeed: 8, asicPower: 12, cpuPower: 95, note: 'Hardwired hash pipelines outperform general-purpose CPUs by orders of magnitude.' }
+        };
+        const cur = state.labs.asic.workload;
+        const m = modes[cur];
+
+        stage.innerHTML = `
+          <div class="w-full space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${Object.keys(modes).map(k => `
+                <button type="button" data-asic-mode="${k}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${k === cur ? 'bg-[#18181B] text-white border-[#18181B]' : 'bg-white text-[#57534E] border-[#E5E2DC]'}">
+                  ${modes[k].label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-white border-2 border-[#0D9488] rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-[#115E59]">Custom ASIC</span>
+                  <span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[#CCFBF1] text-[#115E59]">FIXED</span>
+                </div>
+                <div class="space-y-2.5 text-xs">
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Speed</span><span class="font-mono-tech font-bold">${m.asicSpeed}%</span></div>
+                    <div class="h-2 bg-[#ECEAE4] rounded-full overflow-hidden"><div class="h-full bg-[#0D9488] transition-all duration-300" style="width:${m.asicSpeed}%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Power Used</span><span class="font-mono-tech font-bold text-[#059669]">${m.asicPower}%</span></div>
+                    <div class="h-2 bg-[#ECEAE4] rounded-full overflow-hidden"><div class="h-full bg-[#10B981] transition-all duration-300" style="width:${m.asicPower}%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-[#E5E2DC] rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-[#57534E]">General CPU</span>
+                  <span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded bg-[#ECEAE4] text-[#57534E]">FLEXIBLE</span>
+                </div>
+                <div class="space-y-2.5 text-xs">
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Speed</span><span class="font-mono-tech font-bold">${m.cpuSpeed}%</span></div>
+                    <div class="h-2 bg-[#ECEAE4] rounded-full overflow-hidden"><div class="h-full bg-[#78716C] transition-all duration-300" style="width:${m.cpuSpeed}%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Power Used</span><span class="font-mono-tech font-bold text-[#DC2626]">${m.cpuPower}%</span></div>
+                    <div class="h-2 bg-[#ECEAE4] rounded-full overflow-hidden"><div class="h-full bg-[#E85D4A] transition-all duration-300" style="width:${m.cpuPower}%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 bg-white border border-[#E5E2DC] rounded-xl p-3 text-xs text-[#44403C]">
+            <strong class="text-[#18181B]">Why?</strong> ${m.note}
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-asic-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.labs.asic.workload = btn.getAttribute('data-asic-mode');
+            renderAsicLab(stage);
+          });
+        });
+      }
+
+      // 6. FPGA PROGRAMMABLE LOGIC GRID LAB
+      function renderFpgaLab(stage) {
+        const s = state.labs.fpga;
+        const gates = ['AND', 'OR', 'XOR', 'NAND'];
+        let outVal = 0;
+        if (s.gate === 'AND') outVal = (s.inA & s.inB);
+        else if (s.gate === 'OR') outVal = (s.inA | s.inB);
+        else if (s.gate === 'XOR') outVal = (s.inA ^ s.inB);
+        else if (s.gate === 'NAND') outVal = (s.inA & s.inB) ? 0 : 1;
+
+        stage.innerHTML = `
+          <div class="w-full">
+            <svg viewBox="0 0 420 205" class="w-full h-auto bg-white rounded-xl border border-[#E5E2DC]">
+              <!-- Background Switchbox Grid -->
+              <g stroke="#E5E2DC" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="120" y1="15" x2="120" y2="190"/>
+                <line x1="300" y1="15" x2="300" y2="190"/>
+                <line x1="20" y1="102" x2="400" y2="102"/>
+              </g>
+
+              <!-- Input Pins -->
+              <rect x="20" y="34" width="68" height="40" rx="8" fill="${s.inA ? '#ECFDF5' : '#FAF9F6'}" stroke="${s.inA ? '#10B981' : '#94A3B8'}" stroke-width="2"/>
+              <text x="54" y="51" text-anchor="middle" font-size="9" font-weight="600" fill="#57534E">PIN A</text>
+              <text x="54" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B" font-family="JetBrains Mono">${s.inA}</text>
+
+              <rect x="20" y="130" width="68" height="40" rx="8" fill="${s.inB ? '#ECFDF5' : '#FAF9F6'}" stroke="${s.inB ? '#10B981' : '#94A3B8'}" stroke-width="2"/>
+              <text x="54" y="147" text-anchor="middle" font-size="9" font-weight="600" fill="#57534E">PIN B</text>
+              <text x="54" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B" font-family="JetBrains Mono">${s.inB}</text>
+
+              <!-- Programmable Routing Wires -->
+              <path d="M88 54 H120 V84 H158" fill="none" stroke="${s.inA ? '#10B981' : '#94A3B8'}" stroke-width="3" class="${s.inA ? 'signal-line' : ''}"/>
+              <path d="M88 150 H120 V120 H158" fill="none" stroke="${s.inB ? '#10B981' : '#94A3B8'}" stroke-width="3" class="${s.inB ? 'signal-line' : ''}"/>
+
+              <!-- Switchbox Dots -->
+              <circle cx="120" cy="54" r="4" fill="#0D9488"/>
+              <circle cx="120" cy="150" r="4" fill="#0D9488"/>
+              <circle cx="300" cy="102" r="4" fill="#0D9488"/>
+
+              <!-- Configurable Logic Block (LUT) -->
+              <rect x="158" y="56" width="114" height="92" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.5"/>
+              <text x="215" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D9488" font-family="JetBrains Mono">CLB / LUT</text>
+              <text x="215" y="108" text-anchor="middle" font-size="20" font-weight="700" fill="#18181B" font-family="JetBrains Mono">${s.gate}</text>
+              <text x="215" y="132" text-anchor="middle" font-size="9.5" fill="#57534E">Reprogrammable</text>
+
+              <!-- Output Wire & LED -->
+              <line x1="272" y1="102" x2="334" y2="102" stroke="${outVal ? '#E85D4A' : '#94A3B8'}" stroke-width="3" class="${outVal ? 'signal-line' : ''}"/>
+              <circle cx="364" cy="102" r="24" fill="${outVal ? '#FEF2F0' : '#F3F2EE'}" stroke="${outVal ? '#E85D4A' : '#A8A29E'}" stroke-width="2.5"/>
+              <text x="364" y="99" text-anchor="middle" font-size="9" font-weight="600" fill="#57534E">LED</text>
+              <text x="364" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="${outVal ? '#E85D4A' : '#78716C'}" font-family="JetBrains Mono">${outVal ? 'ON (1)' : 'OFF (0)'}</text>
+            </svg>
+          </div>
+
+          <div class="mt-3 bg-white border border-[#E5E2DC] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="fpgaToggleA" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E2DC] bg-[#FAF9F6] hover:border-[#18181B]">
+                Pin A: ${s.inA}
+              </button>
+              <button id="fpgaToggleB" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#E5E2DC] bg-[#FAF9F6] hover:border-[#18181B]">
+                Pin B: ${s.inB}
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-[#78716C]">Program LUT:</span>
+              ${gates.map(g => `
+                <button type="button" data-fpga-gate="${g}" class="px-2.5 py-1.5 rounded-lg text-xs font-mono-tech font-semibold border transition ${s.gate === g ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-white text-[#18181B] border-[#E5E2DC]'}">
+                  ${g}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        stage.querySelector('#fpgaToggleA').addEventListener('click', () => { s.inA = s.inA ? 0 : 1; renderFpgaLab(stage); });
+        stage.querySelector('#fpgaToggleB').addEventListener('click', () => { s.inB = s.inB ? 0 : 1; renderFpgaLab(stage); });
+        stage.querySelectorAll('[data-fpga-gate]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            s.gate = btn.getAttribute('data-fpga-gate');
+            renderFpgaLab(stage);
+          });
+        });
+      }
+
+      // 7. SOC FLOORPLAN EXPLORER
+      function renderSocLab(stage) {
+        const blocks = [
+          { id: 'cpu', name: 'CPU Cores', desc: 'Runs your operating system, apps, and general decision-making logic.', color: '#4F46E5', bg: '#EEF2FF' },
+          { id: 'gpu', name: 'GPU', desc: 'Renders 3D graphics, smooth UI animations, and parallel pixel math.', color: '#0D9488', bg: '#F0FDFA' },
+          { id: 'npu', name: 'NPU (AI)', desc: 'Dedicated neural engine for voice assistants, photo enhancement, and local LLMs.', color: '#E85D4A', bg: '#FEF2F0' },
+          { id: 'isp', name: 'Camera ISP', desc: 'Turns raw camera sensor light into sharp, color-balanced photos & 4K video.', color: '#D97706', bg: '#FFFBEB' },
+          { id: 'mem', name: 'Memory Ctrl', desc: 'High-speed gateway feeding data between external RAM and every SoC block.', color: '#2563EB', bg: '#EFF6FF' },
+          { id: 'modem', name: '5G / Wi-Fi', desc: 'Handles wireless radio signals, cellular data, and Bluetooth connections.', color: '#7C3AED', bg: '#F5F3FF' }
+        ];
+        const scenarios = {
+          photo: { label: 'Take HDR Photo', active: ['isp', 'npu', 'mem'] },
+          game: { label: 'Play 3D Game', active: ['cpu', 'gpu', 'mem'] },
+          ai: { label: 'Run AI Assistant', active: ['cpu', 'npu', 'mem', 'modem'] }
+        };
+
+        const s = state.labs.soc;
+        const activeSet = s.scenario ? scenarios[s.scenario].active : [s.selectedBlock];
+        const infoBlock = blocks.find(b => b.id === s.selectedBlock) || blocks[0];
+
+        stage.innerHTML = `
+          <div class="w-full space-y-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-[#78716C] mr-1">Simulate Task:</span>
+              ${Object.keys(scenarios).map(k => `
+                <button type="button" data-soc-sc="${k}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${s.scenario === k ? 'bg-[#E85D4A] text-white border-[#E85D4A]' : 'bg-white text-[#18181B] border-[#E5E2DC] hover:border-[#18181B]'}">
+                  ${scenarios[k].label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="bg-white border-2 border-[#18181B] rounded-xl p-3 grid grid-cols-3 gap-2.5">
+              ${blocks.map(b => {
+                const isActive = activeSet.includes(b.id);
+                return `
+                  <button type="button" data-soc-block="${b.id}" class="p-3 rounded-xl border-2 text-left transition ${isActive ? 'shadow-sm scale-[1.01]' : 'opacity-55 hover:opacity-90'}" style="background:${isActive ? b.bg : '#FAF9F6'};border-color:${isActive ? b.color : '#E5E2DC'};">
+                    <div class="font-mono-tech text-[10px] font-bold uppercase" style="color:${b.color};">${isActive ? 'ACTIVE' : 'IDLE'}</div>
+                    <div class="text-xs sm:text-sm font-bold text-[#18181B] mt-0.5">${b.name}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="mt-3 bg-white border border-[#E5E2DC] rounded-xl p-3 text-xs text-[#44403C]">
+            ${s.scenario
+              ? `<strong class="text-[#18181B]">${scenarios[s.scenario].label}:</strong> Lighting up <span class="font-semibold text-[#E85D4A]">${scenarios[s.scenario].active.map(id => blocks.find(b => b.id === id).name).join(' + ')}</span> on the same die.`
+              : `<strong class="text-[#18181B]">${infoBlock.name}:</strong> ${infoBlock.desc}`}
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-soc-block]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            s.scenario = null;
+            s.selectedBlock = btn.getAttribute('data-soc-block');
+            renderSocLab(stage);
+          });
+        });
+        stage.querySelectorAll('[data-soc-sc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = btn.getAttribute('data-soc-sc');
+            s.scenario = s.scenario === k ? null : k;
+            renderSocLab(stage);
+          });
+        });
+      }
+
+      // 8. TAPE-OUT CHECKLIST LAB
+      function renderTapeoutLab(stage) {
+        const s = state.labs.tapeout;
+        const checks = [
+          { key: 'timing', label: 'Static Timing Analysis (STA)', sub: 'Signals arrive before every clock edge' },
+          { key: 'drc', label: 'Design Rule Check (DRC)', sub: 'No wires too thin or spaced too closely' },
+          { key: 'lvs', label: 'Layout vs. Schematic (LVS)', sub: 'Physical polygons match the circuit netlist' },
+          { key: 'power', label: 'Power & IR Drop Signoff', sub: 'Voltage stays stable under peak load' }
+        ];
+        const allPass = s.timing && s.drc && s.lvs && s.power;
+
+        stage.innerHTML = `
+          <div class="w-full space-y-2.5">
+            ${checks.map(c => `
+              <button type="button" data-to-key="${c.key}" class="w-full text-left p-3 rounded-xl border bg-white flex items-center justify-between gap-3 transition ${s[c.key] ? 'border-[#10B981] bg-[#ECFDF5]/60' : 'border-[#E5E2DC] hover:border-[#18181B]'}">
+                <div>
+                  <div class="text-xs font-bold text-[#18181B]">${c.label}</div>
+                  <div class="text-[11px] text-[#57534E]">${c.sub}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg font-mono-tech text-[11px] font-bold shrink-0 ${s[c.key] ? 'bg-[#10B981] text-white' : 'bg-[#ECEAE4] text-[#57534E]'}">
+                  ${s[c.key] ? 'PASS' : 'RUN'}
+                </span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="mt-3 bg-white border border-[#E5E2DC] rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="text-xs">
+              ${s.sent
+                ? '<span class="font-bold text-[#059669]">GDSII Transmitted!</span> <span class="text-[#57534E]">Foundry mask fabrication has started.</span>'
+                : allPass
+                  ? '<span class="font-bold text-[#18181B]">All 4 signoff checks passed!</span> <span class="text-[#57534E]">Ready to release GDSII.</span>'
+                  : '<span class="text-[#57534E]">Complete all 4 verification checks to unlock Tape-Out.</span>'}
+            </div>
+            <button id="toSendBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold transition shrink-0 ${allPass ? 'bg-[#E85D4A] hover:bg-[#D64B38] text-white' : 'bg-[#ECEAE4] text-[#A8A29E] cursor-not-allowed'}" ${allPass ? '' : 'disabled'}>
+              ${s.sent ? 'Taped Out!' : 'Tape-Out GDSII'}
+            </button>
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-to-key]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = btn.getAttribute('data-to-key');
+            s[k] = !s[k];
+            if (!s[k]) s.sent = false;
+            renderTapeoutLab(stage);
+          });
+        });
+
+        const sendBtn = stage.querySelector('#toSendBtn');
+        if (sendBtn && allPass) {
+          sendBtn.addEventListener('click', () => {
+            s.sent = true;
+            showToast('Tape-Out complete! GDSII sent to foundry.');
+            renderTapeoutLab(stage);
+          });
+        }
+      }
+
+      // 9. WAFER DIE CALCULATOR LAB
+      function renderWaferLab(stage) {
+        const dieMm = state.labs.wafer.dieMm; // 12 to 44 mm
+        const waferR = 92; // visual radius representing 150mm (300mm diameter)
+        const scale = waferR / 150;
+        const step = dieMm * scale;
+        const cx = 110, cy = 110;
+
+        let fullDies = 0;
+        let partialDies = 0;
+        let rects = '';
+
+        const countHalf = Math.ceil(waferR / step) + 1;
+        for (let r = -countHalf; r <= countHalf; r++) {
+          for (let c = -countHalf; c <= countHalf; c++) {
+            const x = cx + c * step;
+            const y = cy + r * step;
+            const corners = [
+              [x, y], [x + step, y], [x, y + step], [x + step, y + step]
+            ];
+            const insideCount = corners.filter(([px, py]) => Math.hypot(px - cx, py - cy) <= waferR - 2).length;
+            if (insideCount === 4) {
+              fullDies++;
+              rects += `<rect x="${(x + 0.8).toFixed(1)}" y="${(y + 0.8).toFixed(1)}" width="${(step - 1.6).toFixed(1)}" height="${(step - 1.6).toFixed(1)}" rx="1" fill="#FDE68A" stroke="#D97706" stroke-width="0.9"/>`;
+            } else if (insideCount > 0) {
+              partialDies++;
+              rects += `<rect x="${(x + 0.8).toFixed(1)}" y="${(y + 0.8).toFixed(1)}" width="${(step - 1.6).toFixed(1)}" height="${(step - 1.6).toFixed(1)}" rx="1" fill="#F3F2EE" stroke="#D6D3CD" stroke-width="0.6"/>`;
+            }
+          }
+        }
+
+        stage.innerHTML = `
+          <div class="w-full flex flex-col sm:flex-row items-center gap-4">
+            <svg viewBox="0 0 220 220" class="w-52 h-52 shrink-0 bg-white rounded-xl border border-[#E5E2DC]">
+              <defs>
+                <clipPath id="waferClip"><circle cx="110" cy="110" r="92"/></clipPath>
+              </defs>
+              <circle cx="110" cy="110" r="92" fill="#FAF9F6" stroke="#18181B" stroke-width="2"/>
+              <g clip-path="url(#waferClip)">${rects}</g>
+              <!-- Alignment notch -->
+              <path d="M104 202 L110 195 L116 202" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
+            </svg>
+
+            <div class="flex-1 w-full space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="bg-white border border-[#E5E2DC] rounded-xl p-3">
+                  <div class="text-[11px] text-[#78716C]">Usable Full Dies</div>
+                  <div class="font-mono-tech text-2xl font-bold text-[#D97706]">${fullDies}</div>
+                </div>
+                <div class="bg-white border border-[#E5E2DC] rounded-xl p-3">
+                  <div class="text-[11px] text-[#78716C]">Partial Edge Scrap</div>
+                  <div class="font-mono-tech text-2xl font-bold text-[#78716C]">${partialDies}</div>
+                </div>
+              </div>
+              <div class="bg-white border border-[#E5E2DC] rounded-xl p-3">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="waferDieSlider" class="text-xs font-semibold text-[#18181B]">Die Side Length</label>
+                  <span class="font-mono-tech text-xs font-bold text-[#18181B]">${dieMm} mm &times; ${dieMm} mm</span>
+                </div>
+                <input id="waferDieSlider" type="range" min="14" max="42" step="2" value="${dieMm}" class="w-full accent-[#D97706]" />
+                <div class="flex justify-between text-[10px] text-[#78716C] mt-1">
+                  <span>Small Sensor</span>
+                  <span>Mobile SoC</span>
+                  <span>Huge AI GPU</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        stage.querySelector('#waferDieSlider').addEventListener('input', e => {
+          state.labs.wafer.dieMm = parseInt(e.target.value, 10);
+          renderWaferLab(stage);
+        });
+      }
+
+      // 10. LITHOGRAPHY 5-STEP ANIMATOR
+      function renderLithoLab(stage) {
+        const steps = [
+          { name: '1. Coat', desc: 'Spin-coat a thin, uniform layer of light-sensitive photoresist onto the silicon wafer.' },
+          { name: '2. Expose', desc: 'UV / EUV light shines through the patterned photomask, chemically altering exposed areas.' },
+          { name: '3. Develop', desc: 'Developer solution washes away the exposed photoresist, leaving a stencil on the wafer.' },
+          { name: '4. Etch', desc: 'Plasma ions carve trenches into the exposed silicon wherever the stencil is open.' },
+          { name: '5. Strip', desc: 'Remaining photoresist is cleaned off—leaving crisp nanometer circuit trenches behind!' }
+        ];
+        const cur = state.labs.litho.step;
+
+        const showMask = cur === 1;
+        const showLight = cur === 1;
+        const showResistFull = cur === 0 || cur === 1;
+        const showResistPattern = cur === 2 || cur === 3;
+        const isEtched = cur === 3 || cur === 4;
+
+        stage.innerHTML = `
+          <div class="w-full space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${steps.map((st, idx) => `
+                <button type="button" data-litho-step="${idx}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${idx === cur ? 'bg-[#18181B] text-white border-[#18181B]' : 'bg-white text-[#57534E] border-[#E5E2DC] hover:border-[#18181B]'}">
+                  ${st.name}
+                </button>
+              `).join('')}
+            </div>
+
+            <svg viewBox="0 0 420 190" class="w-full h-auto bg-white rounded-xl border border-[#E5E2DC]">
+              <!-- UV Light Beams -->
+              ${showLight ? `
+                <rect x="130" y="18" width="44" height="106" fill="#FDE047" opacity="0.5" class="animate-flow"/>
+                <rect x="246" y="18" width="44" height="106" fill="#FDE047" opacity="0.5" class="animate-flow"/>
+                <text x="210" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">EUV / UV LIGHT</text>
+              ` : ''}
+
+              <!-- Photomask -->
+              ${showMask ? `
+                <rect x="60" y="42" width="70" height="14" rx="2" fill="#18181B"/>
+                <rect x="174" y="42" width="72" height="14" rx="2" fill="#18181B"/>
+                <rect x="290" y="42" width="70" height="14" rx="2" fill="#18181B"/>
+                <text x="210" y="53" text-anchor="middle" font-size="9" fill="#FFFFFF" font-family="JetBrains Mono">PHOTOMASK</text>
+              ` : ''}
+
+              <!-- Plasma Etch Arrows -->
+              ${cur === 3 ? `
+                <path d="M152 68 V118 M268 68 V118" stroke="#7C3AED" stroke-width="3" class="signal-line"/>
+                <text x="210" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#6D28D9">PLASMA ETCH IONS</text>
+              ` : ''}
+
+              <!-- Photoresist Layer -->
+              ${showResistFull ? `
+                <rect x="60" y="102" width="300" height="22" fill="#F59E0B" opacity="0.88"/>
+                ${cur === 1 ? `
+                  <rect x="130" y="102" width="44" height="22" fill="#FDE68A"/>
+                  <rect x="246" y="102" width="44" height="22" fill="#FDE68A"/>
+                ` : ''}
+                <text x="210" y="117" text-anchor="middle" font-size="10" font-weight="700" fill="#78350F">Photoresist</text>
+              ` : ''}
+
+              ${showResistPattern ? `
+                <rect x="60" y="102" width="70" height="22" fill="#F59E0B"/>
+                <rect x="174" y="102" width="72" height="22" fill="#F59E0B"/>
+                <rect x="290" y="102" width="70" height="22" fill="#F59E0B"/>
+                <text x="210" y="117" text-anchor="middle" font-size="9" font-weight="700" fill="#78350F">Stencil</text>
+              ` : ''}
+
+              <!-- Silicon Wafer Base -->
+              ${isEtched ? `
+                <path d="M60 124 H130 V146 H174 V124 H246 V146 H290 V124 H360 V172 H60 Z" fill="#94A3B8" stroke="#475569" stroke-width="1.5"/>
+              ` : `
+                <rect x="60" y="124" width="300" height="48" fill="#94A3B8" stroke="#475569" stroke-width="1.5"/>
+              `}
+              <text x="210" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF" font-family="JetBrains Mono">SILICON WAFER</text>
+            </svg>
+          </div>
+
+          <div class="mt-3 bg-white border border-[#E5E2DC] rounded-xl p-3 flex items-center justify-between gap-3">
+            <p class="text-xs text-[#44403C] leading-snug"><strong class="text-[#18181B]">${steps[cur].name}:</strong> ${steps[cur].desc}</p>
+            <button id="lithoPlayBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#D97706] text-white shrink-0">
+              ${state.labs.litho.playing ? 'Pause' : 'Play Steps'}
+            </button>
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-litho-step]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            clearLabTimer();
+            state.labs.litho.step = parseInt(btn.getAttribute('data-litho-step'), 10);
+            renderLithoLab(stage);
+          });
+        });
+
+        stage.querySelector('#lithoPlayBtn').addEventListener('click', () => {
+          if (state.labs.litho.playing) {
+            clearLabTimer();
+            renderLithoLab(stage);
+          } else {
+            clearLabTimer();
+            state.labs.litho.playing = true;
+            renderLithoLab(stage);
+            state.activeInterval = setInterval(() => {
+              state.labs.litho.step = (state.labs.litho.step + 1) % steps.length;
+              renderLithoLab(stage);
+            }, 1500);
+          }
+        });
+      }
+
+      // 11. YIELD SIMULATOR LAB
+      function renderYieldLab(stage) {
+        const s = state.labs.yield;
+        // 8x8 circular wafer grid (52 active dies)
+        const dies = [];
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const dist = Math.hypot(r - 3.5, c - 3.5);
+            if (dist <= 3.7) dies.push({ r, c });
+          }
+        }
+        // Deterministic pseudo-random defect placement from seed
+        const badSet = new Set();
+        let x = s.seed;
+        for (let i = 0; i < s.defectCount; i++) {
+          x = (x * 1664525 + 1013904223) % 4294967296;
+          badSet.add(x % dies.length);
+        }
+
+        const total = dies.length;
+        const badCount = badSet.size;
+        const goodCount = total - badCount;
+        const yieldPct = Math.round((goodCount / total) * 100);
+
+        let cellsSvg = '';
+        dies.forEach((d, idx) => {
+          const isBad = badSet.has(idx);
+          const px = 26 + d.c * 21;
+          const py = 26 + d.r * 21;
+          cellsSvg += `<rect x="${px}" y="${py}" width="18" height="18" rx="3" fill="${isBad ? '#EF4444' : '#10B981'}" opacity="${isBad ? '0.92' : '0.88'}"/>`;
+          if (isBad) {
+            cellsSvg += `<path d="M${px + 5} ${py + 5} L${px + 13} ${py + 13} M${px + 13} ${py + 5} L${px + 5} ${py + 13}" stroke="#FFFFFF" stroke-width="1.8"/>`;
+          }
+        });
+
+        stage.innerHTML = `
+          <div class="w-full flex flex-col sm:flex-row items-center gap-4">
+            <svg viewBox="0 0 220 220" class="w-52 h-52 shrink-0 bg-white rounded-xl border border-[#E5E2DC]">
+              <circle cx="110" cy="110" r="98" fill="#FAF9F6" stroke="#18181B" stroke-width="2"/>
+              ${cellsSvg}
+            </svg>
+
+            <div class="flex-1 w-full space-y-3">
+              <div class="grid grid-cols-3 gap-2">
+                <div class="bg-white border border-[#E5E2DC] rounded-xl p-2.5 text-center">
+                  <div class="text-[10px] text-[#78716C]">Yield</div>
+                  <div class="font-mono-tech text-xl font-bold ${yieldPct >= 80 ? 'text-[#059669]' : yieldPct >= 60 ? 'text-[#D97706]' : 'text-[#DC2626]'}">${yieldPct}%</div>
+                </div>
+                <div class="bg-white border border-[#E5E2DC] rounded-xl p-2.5 text-center">
+                  <div class="text-[10px] text-[#78716C]">Good</div>
+                  <div class="font-mono-tech text-xl font-bold text-[#10B981]">${goodCount}</div>
+                </div>
+                <div class="bg-white border border-[#E5E2DC] rounded-xl p-2.5 text-center">
+                  <div class="text-[10px] text-[#78716C]">Defective</div>
+                  <div class="font-mono-tech text-xl font-bold text-[#EF4444]">${badCount}</div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-[#E5E2DC] rounded-xl p-3 space-y-2.5">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <label for="yieldSlider">Dust / Defect Particles</label>
+                    <span class="font-mono-tech">${s.defectCount}</span>
+                  </div>
+                  <input id="yieldSlider" type="range" min="0" max="28" step="1" value="${s.defectCount}" class="w-full accent-[#E85D4A]" />
+                </div>
+                <button id="yieldDropBtn" type="button" class="w-full py-2 rounded-lg text-xs font-semibold bg-[#18181B] text-white hover:bg-[#27272A] transition">
+                  Randomize Defect Pattern
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        stage.querySelector('#yieldSlider').addEventListener('input', e => {
+          s.defectCount = parseInt(e.target.value, 10);
+          renderYieldLab(stage);
+        });
+        stage.querySelector('#yieldDropBtn').addEventListener('click', () => {
+          s.seed = (s.seed + 7919) % 100000;
+          if (s.defectCount === 0) s.defectCount = 4;
+          renderYieldLab(stage);
+        });
+      }
+
+      // 12. PACKAGING CROSS-SECTION LAB
+      function renderPackagingLab(stage) {
+        const s = state.labs.packaging;
+        const layers = {
+          ihs: { title: 'Heat Spreader (IHS)', desc: 'Metal lid that spreads intense heat from the tiny silicon die out to a cooler or phone chassis.' },
+          die: { title: 'Silicon Die', desc: 'The actual microchip containing billions of transistors—extremely thin and fragile.' },
+          interconnect: {
+            title: s.style === 'flipchip' ? 'Flip-Chip Micro-Bumps' : 'Gold/Copper Wire Bonds',
+            desc: s.style === 'flipchip'
+              ? 'Die is flipped upside-down onto hundreds of tiny solder bumps for ultra-short, fast electrical paths.'
+              : 'Microscopic arched wires stitch pads on top of the die down to the package substrate.'
+          },
+          substrate: { title: 'Package Substrate', desc: 'Multi-layer mini circuit board that fans out microscopic die pads to wider motherboard spacing.' },
+          bga: { title: 'Solder Balls (BGA)', desc: 'Grid of solder balls on the bottom that permanently attach the packaged chip onto a PCB.' }
+        };
+        const activeLayer = layers[s.selectedLayer] || layers.die;
+
+        stage.innerHTML = `
+          <div class="w-full space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-[#78716C]">Click any layer to inspect:</span>
+              <div class="inline-flex rounded-lg bg-[#ECEAE4] p-0.5 border border-[#E5E2DC]">
+                <button id="pkgFlipBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold ${s.style === 'flipchip' ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E]'}">Flip-Chip</button>
+                <button id="pkgWireBtn" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold ${s.style === 'wirebond' ? 'bg-white text-[#18181B] shadow-sm' : 'text-[#57534E]'}">Wire-Bond</button>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 420 190" class="w-full h-auto bg-white rounded-xl border border-[#E5E2DC]">
+              <!-- Heat Spreader -->
+              <g data-pkg-layer="ihs" class="cursor-pointer">
+                <rect x="75" y="22" width="270" height="24" rx="4" fill="${s.selectedLayer === 'ihs' ? '#18181B' : '#78716C'}"/>
+                <text x="210" y="38" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Heat Spreader (Metal Lid)</text>
+              </g>
+
+              <!-- Silicon Die -->
+              <g data-pkg-layer="die" class="cursor-pointer">
+                <rect x="130" y="54" width="160" height="32" rx="3" fill="${s.selectedLayer === 'die' ? '#E85D4A' : '#F87171'}" stroke="#991B1B" stroke-width="1.5"/>
+                <text x="210" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">SILICON DIE</text>
+              </g>
+
+              <!-- Interconnects -->
+              <g data-pkg-layer="interconnect" class="cursor-pointer">
+                ${s.style === 'flipchip' ? `
+                  <rect x="128" y="86" width="164" height="18" fill="transparent"/>
+                  ${[146, 168, 190, 210, 230, 252, 274].map(cx => `<circle cx="${cx}" cy="95" r="5" fill="${s.selectedLayer === 'interconnect' ? '#D97706' : '#F59E0B'}"/>`).join('')}
+                ` : `
+                  <path d="M135 66 Q102 52 92 104 M145 66 Q112 60 106 104 M285 66 Q318 52 328 104 M275 66 Q308 60 314 104" fill="none" stroke="${s.selectedLayer === 'interconnect' ? '#D97706' : '#F59E0B'}" stroke-width="3"/>
+                  <rect x="130" y="86" width="160" height="18" fill="#E5E2DC"/>
+                `}
+              </g>
+
+              <!-- Substrate -->
+              <g data-pkg-layer="substrate" class="cursor-pointer">
+                <rect x="55" y="104" width="310" height="30" rx="4" fill="${s.selectedLayer === 'substrate' ? '#047857' : '#10B981'}"/>
+                <text x="210" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Package Substrate (Mini PCB)</text>
+              </g>
+
+              <!-- BGA Solder Balls -->
+              <g data-pkg-layer="bga" class="cursor-pointer">
+                <rect x="55" y="134" width="310" height="28" fill="transparent"/>
+                ${[80, 112, 144, 176, 210, 244, 276, 308, 340].map(cx => `<circle cx="${cx}" cy="146" r="8" fill="${s.selectedLayer === 'bga' ? '#2563EB' : '#94A3B8'}"/>`).join('')}
+                <text x="210" y="176" text-anchor="middle" font-size="10" font-weight="600" fill="#57534E">BGA Solder Balls &rarr; Connects to Motherboard</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="mt-3 bg-white border border-[#E5E2DC] rounded-xl p-3 text-xs text-[#44403C]">
+            <strong class="text-[#18181B]">${activeLayer.title}:</strong> ${activeLayer.desc}
+          </div>
+        `;
+
+        stage.querySelector('#pkgFlipBtn').addEventListener('click', () => { s.style = 'flipchip'; renderPackagingLab(stage); });
+        stage.querySelector('#pkgWireBtn').addEventListener('click', () => { s.style = 'wirebond'; renderPackagingLab(stage); });
+        stage.querySelectorAll('[data-pkg-layer]').forEach(el => {
+          el.addEventListener('click', () => {
+            s.selectedLayer = el.getAttribute('data-pkg-layer');
+            renderPackagingLab(stage);
+          });
+        });
+      }
+
+      // =========================================================================
+      // GLOBAL EVENT LISTENERS
+      // =========================================================================
+      document.getElementById('btnViewGrid').addEventListener('click', () => setViewMode('grid'));
+      document.getElementById('btnViewFlow').addEventListener('click', () => setViewMode('flow'));
+
+      document.getElementById('btnStartGuided').addEventListener('click', () => openTermModal('mosfet'));
+      document.getElementById('btnResetProgress').addEventListener('click', () => {
+        state.exploredIds.clear();
+        state.quizAnswered = {};
+        persistExplored();
+        updateProgressUI();
+        renderTermsGrid();
+        if (state.viewMode === 'flow') renderFlowView();
+        showToast('Progress reset');
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('btnClearSearch');
+      searchInput.addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderTermsGrid();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderTermsGrid();
+      });
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        state.activeCategory = 'all';
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderCategoryPills();
+        renderTermsGrid();
+      });
+
+      document.getElementById('btnCloseModal').addEventListener('click', closeTermModal);
+      document.getElementById('btnPrevTerm').addEventListener('click', () => navigateTerm(-1));
+      document.getElementById('btnNextTerm').addEventListener('click', () => navigateTerm(1));
+      document.getElementById('termModal').addEventListener('click', e => {
+        if (e.target === e.currentTarget) closeTermModal();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (!state.activeTermId) return;
+        if (e.key === 'Escape') closeTermModal();
+        else if (e.key === 'ArrowRight') navigateTerm(1);
+        else if (e.key === 'ArrowLeft') navigateTerm(-1);
+      });
+
+      // =========================================================================
+      // INITIALIZE
+      // =========================================================================
+      updateProgressUI();
+      renderCategoryPills();
+      renderTermsGrid();
+    })();
+  </script>
+</body>
+</html>
