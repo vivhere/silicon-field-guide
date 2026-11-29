@@ -56,11 +56,11 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: var(--spec-radius);
       background: var(--spec-bg);
       color: var(--spec-text);
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 500;
       line-height: 1.2;
       border: none;
@@ -73,13 +73,13 @@
     }
     .spec-btn.spec-lg {
       --spec-radius: 16px;
-      padding: 11px 22px;
-      font-size: 14px;
+      padding: 12px 24px;
+      font-size: 15.5px;
     }
     .spec-btn.spec-sm {
       --spec-radius: 11px;
-      padding: 7px 14px;
-      font-size: 12px;
+      padding: 8px 16px;
+      font-size: 13px;
     }
     .spec-btn.spec-accent {
       --spec-bg: #1E5090;
@@ -151,7 +151,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 11px 15px;
       border-radius: 10px;
       background: var(--sf-chip);
       color: var(--sf-text);
@@ -171,7 +171,7 @@
       --sf-border: #DCDCD6;
     }
     .scrub-field.sf-sm {
-      padding: 7px 11px;
+      padding: 8px 12px;
       border-radius: 8px;
     }
     .scrub-field:hover {
@@ -191,7 +191,7 @@
     .scrub-label {
       position: relative;
       z-index: 1;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--sf-muted);
       display: inline-flex;
@@ -200,7 +200,7 @@
     }
     .scrub-grip {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-size: 11px;
       opacity: 0.6;
     }
     .scrub-right {
@@ -212,7 +212,7 @@
       font-family: 'IBM Plex Mono', monospace;
     }
     .scrub-delta {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--sf-accent);
       opacity: 0;
@@ -222,12 +222,12 @@
       opacity: 1;
     }
     .scrub-val {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--sf-text);
     }
     .scrub-hint {
-      font-size: 10px;
+      font-size: 11px;
       color: var(--sf-muted);
       margin-top: 4px;
     }
@@ -275,35 +275,35 @@
 
   <!-- Minimal Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#E6E6E2]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-      <div class="py-3.5 flex items-center gap-2.5">
-        <span class="font-semibold text-sm tracking-tight text-[#16181A]">Silicon Field Guide</span>
+    <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-10 flex flex-wrap items-center justify-between gap-4">
+      <div class="py-4 flex items-center gap-2.5">
+        <span class="font-semibold text-base tracking-tight text-[#16181A]">Silicon Field Guide</span>
       </div>
 
       <!-- Clean Underlined Tabs -->
-      <nav class="order-3 md:order-2 w-full md:w-auto flex items-center gap-6 overflow-x-auto no-scrollbar border-t md:border-t-0 border-[#E6E6E2]" role="tablist" aria-label="View mode">
-        <button id="btnViewGrid" type="button" class="py-3.5 text-xs font-semibold border-b-2 border-[#16181A] text-[#16181A] whitespace-nowrap transition cursor-pointer">
+      <nav class="order-3 md:order-2 w-full md:w-auto flex items-center gap-7 overflow-x-auto no-scrollbar border-t md:border-t-0 border-[#E6E6E2]" role="tablist" aria-label="View mode">
+        <button id="btnViewGrid" type="button" class="py-4 text-sm font-semibold border-b-2 border-[#16181A] text-[#16181A] whitespace-nowrap transition cursor-pointer">
           Glossary
         </button>
-        <button id="btnViewFlow" type="button" class="py-3.5 text-xs font-medium border-b-2 border-transparent text-[#555B64] hover:text-[#16181A] whitespace-nowrap transition cursor-pointer">
+        <button id="btnViewFlow" type="button" class="py-4 text-sm font-medium border-b-2 border-transparent text-[#555B64] hover:text-[#16181A] whitespace-nowrap transition cursor-pointer">
           Lifecycle Flow
         </button>
-        <button id="btnViewGame" type="button" class="py-3.5 text-xs font-medium border-b-2 border-transparent text-[#555B64] hover:text-[#16181A] whitespace-nowrap transition cursor-pointer">
+        <button id="btnViewGame" type="button" class="py-4 text-sm font-medium border-b-2 border-transparent text-[#555B64] hover:text-[#16181A] whitespace-nowrap transition cursor-pointer">
           Chip Factory Game
         </button>
-        <button id="btnViewBoard" type="button" class="py-3.5 text-xs font-medium border-b-2 border-transparent text-[#555B64] hover:text-[#16181A] whitespace-nowrap transition cursor-pointer">
+        <button id="btnViewBoard" type="button" class="py-4 text-sm font-medium border-b-2 border-transparent text-[#555B64] hover:text-[#16181A] whitespace-nowrap transition cursor-pointer">
           Leaderboard
         </button>
       </nav>
 
       <!-- Right Controls: Sound + Progress -->
-      <div class="order-2 md:order-3 py-3 flex items-center gap-4">
-        <button id="btnSoundToggle" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#555B64] hover:text-[#16181A] transition cursor-pointer" title="Toggle synthesized hardware sound effects">
-          <svg id="soundSvgOn" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="order-2 md:order-3 py-3.5 flex items-center gap-5">
+        <button id="btnSoundToggle" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#555B64] hover:text-[#16181A] transition cursor-pointer" title="Toggle synthesized hardware sound effects">
+          <svg id="soundSvgOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           </svg>
-          <svg id="soundSvgOff" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg id="soundSvgOff" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -311,11 +311,11 @@
           <span id="soundLabel">Sound on</span>
         </button>
 
-        <div class="hidden sm:flex items-center gap-2.5 text-xs text-[#555B64]">
-          <span id="rankBadge" class="font-mono-tech text-[11px] font-medium text-[#1E5090]">Rookie</span>
-          <span id="xpText" class="font-mono-tech text-xs font-semibold text-[#16181A]">0 XP</span>
-          <span id="progressText" class="font-mono-tech text-xs text-[#838992]">0/12</span>
-          <div class="w-12 h-1 bg-[#E6E6E2] rounded-full overflow-hidden">
+        <div class="hidden sm:flex items-center gap-3 text-sm text-[#555B64]">
+          <span id="rankBadge" class="font-mono-tech text-xs font-medium text-[#1E5090]">Rookie</span>
+          <span id="xpText" class="font-mono-tech text-sm font-semibold text-[#16181A]">0 XP</span>
+          <span id="progressText" class="font-mono-tech text-sm text-[#838992]">0/12</span>
+          <div class="w-14 h-1.5 bg-[#E6E6E2] rounded-full overflow-hidden">
             <div id="progressBar" class="h-full bg-[#16181A] transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
@@ -324,19 +324,19 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <main class="flex-1 w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-10 py-8 sm:py-10">
 
     <!-- Clean Editorial Intro (Visible in Grid & Flow) -->
     <section id="heroBanner" class="mb-8 pb-8 border-b border-[#E6E6E2] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-      <div class="max-w-2xl">
-        <h1 class="font-serif-ed text-3xl sm:text-4xl font-semibold tracking-tight text-[#16181A] leading-tight">
-          Interactive semiconductor glossary
+      <div class="max-w-3xl">
+        <h1 class="font-serif-ed text-4xl sm:text-5xl font-semibold tracking-tight text-[#16181A] leading-tight">
+          Interactive Semiconductor Glossary
         </h1>
-        <p class="text-sm sm:text-base text-[#555B64] mt-2.5 leading-relaxed">
+        <p class="text-base sm:text-lg text-[#555B64] mt-3 leading-relaxed">
           Select any term to open a live hardware bench, or compete on the timed 5-level Chip Factory Game to earn a title on the leaderboard.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
         <button id="btnStartGuided" type="button" class="spec-btn spec-lg">
           <span>Start at MOSFET</span>
           <span aria-hidden="true">&rarr;</span>
@@ -344,51 +344,51 @@
         <button id="btnHeroPlayGame" type="button" class="spec-btn spec-lg spec-accent">
           <span>Play 5-Level Game</span>
         </button>
-        <button id="btnResetProgress" type="button" class="px-2.5 py-2 text-xs font-medium text-[#838992] hover:text-[#16181A] transition cursor-pointer" title="Reset explored progress and XP">
+        <button id="btnResetProgress" type="button" class="px-3 py-2 text-sm font-medium text-[#838992] hover:text-[#16181A] transition cursor-pointer" title="Reset explored progress and XP">
           Reset
         </button>
       </div>
     </section>
 
     <!-- Search & Category Filters (Visible in Grid Mode) -->
-    <section id="filterBar" class="mb-6 flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
-      <div class="relative flex-1 max-w-sm">
-        <svg class="w-4 h-4 text-[#838992] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <section id="filterBar" class="mb-7 flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-4 h-4 text-[#838992] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="searchInput" type="text" placeholder="Filter terms (ASIC, Wafer, SoC...)" class="w-full pl-9 pr-12 py-2 text-sm bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#16181A] transition" />
-        <button id="btnClearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-[#838992] hover:text-[#16181A] px-1">
+        <input id="searchInput" type="text" placeholder="Filter terms (ASIC, Wafer, SoC...)" class="w-full pl-10 pr-14 py-2.5 text-base bg-white border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#16181A] transition" />
+        <button id="btnClearSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium text-[#838992] hover:text-[#16181A] px-1">
           Clear
         </button>
       </div>
 
-      <div id="categoryPills" class="flex items-center gap-4 overflow-x-auto no-scrollbar text-xs"></div>
+      <div id="categoryPills" class="flex items-center gap-5 overflow-x-auto no-scrollbar text-sm"></div>
     </section>
 
     <!-- VIEW 1: Glossary Grid -->
     <section id="gridView">
-      <div id="termsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div id="emptySearchState" class="hidden text-center py-14 bg-[#F7F7F4] border border-[#E6E6E2] rounded-lg">
-        <p class="text-sm font-semibold text-[#16181A] mb-1">No matching terms found</p>
-        <p class="text-xs text-[#555B64] mb-4">Clear your search or switch back to All Terms.</p>
+      <div id="termsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      <div id="emptySearchState" class="hidden text-center py-16 bg-[#F7F7F4] border border-[#E6E6E2] rounded-lg">
+        <p class="text-base font-semibold text-[#16181A] mb-1">No matching terms found</p>
+        <p class="text-sm text-[#555B64] mb-4">Clear your search or switch back to All Terms.</p>
         <button id="btnResetFilters" type="button" class="spec-btn spec-sm"><span>Show All Terms</span></button>
       </div>
     </section>
 
     <!-- VIEW 2: Interactive Chip Lifecycle Flow -->
     <section id="flowView" class="hidden">
-      <div class="border border-[#E6E6E2] rounded-lg p-5 sm:p-7 bg-white">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+      <div class="border border-[#E6E6E2] rounded-lg p-6 sm:p-8 bg-white">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
           <div>
-            <h2 class="font-serif-ed text-2xl font-semibold text-[#16181A]">From sand to packaged silicon</h2>
-            <p class="text-sm text-[#555B64] mt-1">Four stages of chip engineering. Click any block to open its lab.</p>
+            <h2 class="font-serif-ed text-3xl font-semibold text-[#16181A]">From sand to packaged silicon</h2>
+            <p class="text-base text-[#555B64] mt-1">Four stages of chip engineering. Click any block to open its lab.</p>
           </div>
-          <span class="font-mono-tech text-[11px] text-[#838992]">4 stages, 12 labs</span>
+          <span class="font-mono-tech text-xs text-[#838992]">4 stages, 12 labs</span>
         </div>
 
-        <div class="mb-6 rounded-lg bg-[#16181A] p-3 overflow-hidden">
-          <svg viewBox="0 0 800 34" class="w-full h-7">
+        <div class="mb-6 rounded-lg bg-[#16181A] p-3.5 overflow-hidden">
+          <svg viewBox="0 0 800 34" class="w-full h-8">
             <line x1="20" y1="17" x2="780" y2="17" stroke="#3F434A" stroke-width="2.5" stroke-linecap="round"/>
             <line x1="20" y1="17" x2="780" y2="17" stroke="#60A5FA" stroke-width="2.5" class="signal-line"/>
             <circle cx="90" cy="17" r="5" fill="#FFFFFF"/>
@@ -402,7 +402,7 @@
           </svg>
         </div>
 
-        <div id="flowStagesContainer" class="grid grid-cols-1 md:grid-cols-4 gap-4 relative"></div>
+        <div id="flowStagesContainer" class="grid grid-cols-1 md:grid-cols-4 gap-5 relative"></div>
       </div>
     </section>
 
@@ -410,22 +410,22 @@
     <section id="gameView" class="hidden">
       <div class="border border-[#E6E6E2] rounded-lg overflow-hidden bg-white">
         <!-- Game Header HUD -->
-        <div class="px-6 py-4 border-b border-[#E6E6E2] flex flex-wrap items-center justify-between gap-4 bg-[#F7F7F4]">
+        <div class="px-6 py-5 border-b border-[#E6E6E2] flex flex-wrap items-center justify-between gap-4 bg-[#F7F7F4]">
           <div>
-            <div class="flex items-center gap-2.5">
-              <h2 class="font-serif-ed text-2xl font-semibold text-[#16181A] leading-tight">Chip Factory Game</h2>
-              <span id="gamePlayerPill" class="hidden font-mono-tech text-xs px-2 py-0.5 rounded bg-white border border-[#E6E6E2] text-[#16181A]"></span>
+            <div class="flex items-center gap-3">
+              <h2 class="font-serif-ed text-3xl font-semibold text-[#16181A] leading-tight">Chip Factory Game</h2>
+              <span id="gamePlayerPill" class="hidden font-mono-tech text-xs px-2.5 py-0.5 rounded bg-white border border-[#E6E6E2] text-[#16181A]"></span>
             </div>
-            <p class="text-xs text-[#555B64] mt-0.5">5 levels, shuffled each run. Faster clears earn higher XP and titles.</p>
+            <p class="text-sm text-[#555B64] mt-1">5 levels, shuffled each run. Faster clears earn higher XP and titles.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-4">
+          <div class="flex flex-wrap items-center gap-5">
             <div class="text-right">
-              <div class="text-[10px] uppercase tracking-wider text-[#838992]">Time</div>
-              <div id="gameTimerHud" class="font-mono-tech text-sm font-semibold text-[#16181A]">00:00.0</div>
+              <div class="text-xs uppercase tracking-wider text-[#838992]">Time</div>
+              <div id="gameTimerHud" class="font-mono-tech text-base font-semibold text-[#16181A]">00:00.0</div>
             </div>
             <div class="text-right">
-              <div class="text-[10px] uppercase tracking-wider text-[#838992]">Run XP</div>
-              <div id="gameScoreHud" class="font-mono-tech text-sm font-semibold text-[#1E5090]">0 XP</div>
+              <div class="text-xs uppercase tracking-wider text-[#838992]">Run XP</div>
+              <div id="gameScoreHud" class="font-mono-tech text-base font-semibold text-[#1E5090]">0 XP</div>
             </div>
             <button id="btnOpenBoardFromGame" type="button" class="spec-btn spec-sm spec-light">
               <span>Leaderboard</span>
@@ -437,10 +437,10 @@
         </div>
 
         <!-- 5-Level Progress Stepper -->
-        <div id="gameStepper" class="px-6 py-3 bg-white border-b border-[#E6E6E2] flex items-center justify-between gap-4 overflow-x-auto no-scrollbar"></div>
+        <div id="gameStepper" class="px-6 py-3.5 bg-white border-b border-[#E6E6E2] flex items-center justify-between gap-4 overflow-x-auto no-scrollbar"></div>
 
         <!-- Dynamic Game Stage -->
-        <div id="gameStage" class="p-6 sm:p-8 min-h-[420px] flex flex-col justify-between bg-[#FAFAF8]"></div>
+        <div id="gameStage" class="p-6 sm:p-8 min-h-[440px] flex flex-col justify-between bg-[#FAFAF8]"></div>
       </div>
     </section>
 
@@ -451,14 +451,14 @@
         <div class="lg:col-span-8 border border-[#E6E6E2] rounded-lg bg-white overflow-hidden">
           <div class="px-6 py-5 border-b border-[#E6E6E2] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="font-serif-ed text-2xl font-semibold text-[#16181A]">Factory Leaderboard</h2>
-              <p class="text-xs text-[#555B64] mt-0.5">Ranked by Run XP, then fastest completion time.</p>
+              <h2 class="font-serif-ed text-3xl font-semibold text-[#16181A]">Factory Leaderboard</h2>
+              <p class="text-sm text-[#555B64] mt-1">Ranked by Run XP, then fastest completion time.</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-3">
               <button id="btnPlayFromBoard" type="button" class="spec-btn spec-sm spec-accent">
                 <span>Start a Run</span>
               </button>
-              <button id="btnClearBoard" type="button" class="px-2.5 py-1.5 text-xs text-[#838992] hover:text-[#C9413A] transition cursor-pointer">
+              <button id="btnClearBoard" type="button" class="px-3 py-1.5 text-sm text-[#838992] hover:text-[#C9413A] transition cursor-pointer">
                 Reset Board
               </button>
             </div>
@@ -467,41 +467,41 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="border-b border-[#E6E6E2] bg-[#F7F7F4] text-[11px] font-medium text-[#555B64]">
-                  <th class="py-2.5 pl-6 pr-3">Rank</th>
-                  <th class="py-2.5 px-3">Player</th>
-                  <th class="py-2.5 px-3">Title</th>
-                  <th class="py-2.5 px-3 text-right">XP</th>
-                  <th class="py-2.5 px-3 text-right">Levels</th>
-                  <th class="py-2.5 pl-3 pr-6 text-right">Time</th>
+                <tr class="border-b border-[#E6E6E2] bg-[#F7F7F4] text-xs font-medium text-[#555B64]">
+                  <th class="py-3 pl-6 pr-3">Rank</th>
+                  <th class="py-3 px-3">Player</th>
+                  <th class="py-3 px-3">Title</th>
+                  <th class="py-3 px-3 text-right">XP</th>
+                  <th class="py-3 px-3 text-right">Levels</th>
+                  <th class="py-3 pl-3 pr-6 text-right">Time</th>
                 </tr>
               </thead>
-              <tbody id="leaderboardBody" class="divide-y divide-[#E6E6E2] text-sm"></tbody>
+              <tbody id="leaderboardBody" class="divide-y divide-[#E6E6E2] text-base"></tbody>
             </table>
           </div>
         </div>
 
         <!-- Right: Interactive XP & Rank ScrubField Simulator (4 cols) -->
-        <div class="lg:col-span-4 border border-[#E6E6E2] rounded-lg bg-white p-5 space-y-4">
+        <div class="lg:col-span-4 border border-[#E6E6E2] rounded-lg bg-white p-6 space-y-4">
           <div>
-            <h3 class="text-sm font-semibold text-[#16181A]">XP &amp; Title Explorer</h3>
-            <p class="text-xs text-[#555B64] mt-0.5">Drag the scrub field to preview how XP unlocks each engineering title.</p>
+            <h3 class="text-base font-semibold text-[#16181A]">XP &amp; Title Explorer</h3>
+            <p class="text-sm text-[#555B64] mt-1">Drag the scrub field to preview how XP unlocks each engineering title.</p>
           </div>
 
           <div id="xpScrubMount"></div>
 
-          <div class="rounded-lg bg-[#F7F7F4] border border-[#E6E6E2] p-4 space-y-2">
+          <div class="rounded-lg bg-[#F7F7F4] border border-[#E6E6E2] p-4 space-y-2.5">
             <div class="flex items-baseline justify-between">
-              <span class="text-xs text-[#838992]">Unlocked title</span>
-              <span id="xpPreviewTitle" class="font-serif-ed text-lg font-semibold text-[#1E5090]">Rookie</span>
+              <span class="text-sm text-[#838992]">Unlocked title</span>
+              <span id="xpPreviewTitle" class="font-serif-ed text-xl font-semibold text-[#1E5090]">Rookie</span>
             </div>
-            <div class="flex items-baseline justify-between text-xs">
+            <div class="flex items-baseline justify-between text-sm">
               <span class="text-[#838992]">Your current XP</span>
               <span id="xpCurrentMirror" class="font-mono-tech font-semibold text-[#16181A]">0 XP</span>
             </div>
           </div>
 
-          <div class="pt-2 border-t border-[#E6E6E2] space-y-1.5 text-xs">
+          <div class="pt-3 border-t border-[#E6E6E2] space-y-2 text-sm">
             <div class="flex justify-between"><span class="text-[#555B64]">Rookie</span><span class="font-mono-tech text-[#838992]">0+ XP</span></div>
             <div class="flex justify-between"><span class="text-[#555B64]">Fab Apprentice</span><span class="font-mono-tech text-[#838992]">200+ XP</span></div>
             <div class="flex justify-between"><span class="text-[#555B64]">RTL Engineer</span><span class="font-mono-tech text-[#838992]">450+ XP</span></div>
@@ -517,66 +517,66 @@
 
   <!-- Interactive Term Lab Modal -->
   <div id="termModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-2 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTermTitle">
-    <div class="bg-white border border-[#E6E6E2] rounded-xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+    <div class="bg-white border border-[#E6E6E2] rounded-xl shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden">
 
-      <div class="px-5 py-3.5 border-b border-[#E6E6E2] bg-white flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-baseline gap-2.5 min-w-0">
-          <h2 id="modalTermTitle" class="font-serif-ed text-xl sm:text-2xl font-semibold text-[#16181A] truncate"></h2>
-          <span id="modalFullName" class="hidden md:inline text-xs text-[#555B64] truncate"></span>
+      <div class="px-6 py-4 border-b border-[#E6E6E2] bg-white flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-baseline gap-3 min-w-0">
+          <h2 id="modalTermTitle" class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#16181A] truncate"></h2>
+          <span id="modalFullName" class="hidden md:inline text-sm text-[#555B64] truncate"></span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <span id="modalCategoryBadge" class="hidden sm:inline-block text-[11px] font-medium text-[#838992] mr-1"></span>
-          <button id="btnPrevTerm" type="button" class="px-2.5 py-1.5 rounded-md border border-[#E6E6E2] bg-white hover:border-[#16181A] text-xs font-medium text-[#16181A] transition cursor-pointer">&larr; Prev</button>
-          <button id="btnNextTerm" type="button" class="px-2.5 py-1.5 rounded-md border border-[#E6E6E2] bg-white hover:border-[#16181A] text-xs font-medium text-[#16181A] transition cursor-pointer">Next &rarr;</button>
-          <button id="btnCloseModal" type="button" class="ml-1 w-8 h-8 rounded-md border border-[#E6E6E2] bg-white hover:border-[#16181A] flex items-center justify-center text-[#555B64] hover:text-[#16181A] transition cursor-pointer" aria-label="Close">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <span id="modalCategoryBadge" class="hidden sm:inline-block text-xs font-medium text-[#838992] mr-1"></span>
+          <button id="btnPrevTerm" type="button" class="px-3 py-1.5 rounded-md border border-[#E6E6E2] bg-white hover:border-[#16181A] text-sm font-medium text-[#16181A] transition cursor-pointer">&larr; Prev</button>
+          <button id="btnNextTerm" type="button" class="px-3 py-1.5 rounded-md border border-[#E6E6E2] bg-white hover:border-[#16181A] text-sm font-medium text-[#16181A] transition cursor-pointer">Next &rarr;</button>
+          <button id="btnCloseModal" type="button" class="ml-1 w-9 h-9 rounded-md border border-[#E6E6E2] bg-white hover:border-[#16181A] flex items-center justify-center text-[#555B64] hover:text-[#16181A] transition cursor-pointer" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 6 6 18M6 6l12 12"></path>
             </svg>
           </button>
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
-        <p id="modalFullNameMobile" class="md:hidden text-xs text-[#555B64] mb-3"></p>
+      <div class="flex-1 overflow-y-auto p-5 sm:p-7">
+        <p id="modalFullNameMobile" class="md:hidden text-sm text-[#555B64] mb-3"></p>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           <div class="lg:col-span-7 flex flex-col gap-3">
             <div class="flex items-baseline justify-between gap-2">
-              <span id="labHeading" class="text-sm font-semibold text-[#16181A]">Interactive Lab</span>
-              <span id="labHint" class="text-xs text-[#838992] text-right"></span>
+              <span id="labHeading" class="text-base font-semibold text-[#16181A]">Interactive Lab</span>
+              <span id="labHint" class="text-sm text-[#838992] text-right"></span>
             </div>
-            <div id="interactiveStage" class="rounded-lg border border-[#E6E6E2] bg-[#F7F7F4] p-4 sm:p-5 min-h-[340px] flex flex-col justify-between"></div>
+            <div id="interactiveStage" class="rounded-lg border border-[#E6E6E2] bg-[#F7F7F4] p-4 sm:p-5 min-h-[360px] flex flex-col justify-between"></div>
           </div>
 
-          <div class="lg:col-span-5 flex flex-col gap-4">
-            <div class="space-y-3 pb-4 border-b border-[#E6E6E2]">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="space-y-4 pb-5 border-b border-[#E6E6E2]">
               <div>
-                <h3 class="text-xs font-semibold text-[#838992] mb-1">Overview</h3>
-                <p id="modalExplanation" class="text-sm text-[#16181A] leading-relaxed"></p>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#838992] mb-1">Overview</h3>
+                <p id="modalExplanation" class="text-[15px] text-[#16181A] leading-relaxed"></p>
               </div>
               <div>
-                <h3 class="text-xs font-semibold text-[#838992] mb-1">Analogy</h3>
-                <p id="modalAnalogy" class="text-sm text-[#555B64] leading-relaxed"></p>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#838992] mb-1">Analogy</h3>
+                <p id="modalAnalogy" class="text-[15px] text-[#555B64] leading-relaxed"></p>
               </div>
               <div>
-                <h3 class="text-xs font-semibold text-[#838992] mb-1">In practice</h3>
-                <p id="modalRealWorld" class="text-sm text-[#555B64] leading-relaxed"></p>
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#838992] mb-1">In practice</h3>
+                <p id="modalRealWorld" class="text-[15px] text-[#555B64] leading-relaxed"></p>
               </div>
             </div>
 
             <div>
-              <h3 class="text-xs font-semibold text-[#838992] mb-2">Related terms</h3>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[#838992] mb-2">Related terms</h3>
               <div id="modalRelated" class="flex flex-wrap gap-2"></div>
             </div>
 
             <div class="rounded-lg bg-[#F7F7F4] border border-[#E6E6E2] p-4">
-              <div class="flex items-center justify-between mb-1.5">
-                <h3 class="text-xs font-semibold text-[#555B64]">Quick check (+50 XP)</h3>
-                <span id="quizStatusBadge" class="text-xs font-semibold"></span>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#555B64]">Quick check (+50 XP)</h3>
+                <span id="quizStatusBadge" class="text-sm font-semibold"></span>
               </div>
-              <p id="quizQuestion" class="text-sm font-medium text-[#16181A] mb-2.5"></p>
-              <div id="quizOptions" class="flex flex-col gap-1.5"></div>
-              <p id="quizFeedback" class="hidden mt-2.5 text-xs leading-relaxed p-2.5 rounded-md"></p>
+              <p id="quizQuestion" class="text-[15px] font-medium text-[#16181A] mb-3"></p>
+              <div id="quizOptions" class="flex flex-col gap-2"></div>
+              <p id="quizFeedback" class="hidden mt-3 text-sm leading-relaxed p-3 rounded-md"></p>
             </div>
           </div>
         </div>
@@ -586,7 +586,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-lg bg-[#16181A] text-white text-xs font-medium shadow-lg"></div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-3 rounded-lg bg-[#16181A] text-white text-sm font-medium shadow-lg"></div>
 
   <script>
     (function () {
@@ -622,8 +622,6 @@
 
       // =========================================================================
       // SCRUB FIELD COMPONENT (Vanilla JS adaptation of ScrubField)
-      // Supports drag-to-scrub, Shift=coarse(10x), Alt=fine(0.1x),
-      // rubberReach=8px, returnDuration=300ms, showDelta, showFill
       // =========================================================================
       function mountScrubField(container, opts) {
         if (!container) return;
@@ -638,8 +636,8 @@
           rubberReach = 8,
           coarseMultiplier = 10,
           fineMultiplier = 0.1,
-          theme = 'dark', // 'dark' | 'light'
-          size = 'lg',    // 'lg' | 'sm'
+          theme = 'dark',
+          size = 'lg',
           showDelta = true,
           showFill = true,
           onChange = () => {},
@@ -707,7 +705,6 @@
           const snapped = Math.round(rawVal / step) * step;
           const clamped = Math.max(min, Math.min(max, Number(snapped.toFixed(decimals + 2))));
 
-          // Rubber-band overscroll at bounds
           if (rawVal < min) {
             const over = Math.min(rubberReach, (min - rawVal) / step * 1.4);
             el.style.transform = `translateX(${-over.toFixed(1)}px)`;
@@ -1129,12 +1126,7 @@
       ];
 
       // =========================================================================
-      // 5-LEVEL CHIP FACTORY GAME BANK (Shuffled per level, escalating penalties)
-      // Level 1: Hints ON, retry allowed (5 classic interactive hands-on stages)
-      // Level 2: Hints ON, retry allowed (4 logic & architecture challenges)
-      // Level 3: NO HINTS, wrong -> back to Part 1 of Level 3
-      // Level 4: NO HINTS, wrong -> back to Part 1 of Level 4
-      // Level 5: NO HINTS, wrong -> dropped back to Level 4, Part 1
+      // 5-LEVEL CHIP FACTORY GAME BANK
       // =========================================================================
       const LEVEL_META = [
         { num: 1, name: 'Level 1: Silicon Basics',    hints: true,  penalty: 'retry',  baseXp: 250, parSec: 55, ruleText: 'Hints enabled. Take your time learning the bench.' },
@@ -1146,7 +1138,6 @@
 
       function buildLevelChallenges(levelIdx) {
         if (levelIdx === 0) {
-          // Level 1: Original 5 interactive mini-missions (shuffled every run!)
           return shuffleArray([
             { type: 'l1_fpga', title: 'Wake up the prototype FPGA', hint: 'When Pin A=1 and Pin B=0, XOR or OR outputs 1.' },
             { type: 'l1_rtl',  title: 'Latch 11 into the output register', hint: 'Scrub A and B until A + B equals 11, then click Pulse Clock.' },
@@ -1156,7 +1147,6 @@
           ]);
         }
         if (levelIdx === 1) {
-          // Level 2: Logic & Architecture (hints ON)
           return shuffleArray([
             {
               type: 'scrub_target',
@@ -1202,7 +1192,6 @@
           ]);
         }
         if (levelIdx === 2) {
-          // Level 3: Fab & Yield (NO HINTS, wrong -> restart Level 3)
           return shuffleArray([
             {
               type: 'scrub_target',
@@ -1244,7 +1233,6 @@
           ]);
         }
         if (levelIdx === 3) {
-          // Level 4: Packaging, Power & Bring-Up (NO HINTS, wrong -> restart Level 4)
           return shuffleArray([
             {
               type: 'scrub_target',
@@ -1285,7 +1273,6 @@
             }
           ]);
         }
-        // Level 5: Principal Tape-Out Gauntlet (NO HINTS, wrong -> DROP BACK TO LEVEL 4 PART 1!)
         return shuffleArray([
           {
             type: 'mcq',
@@ -1361,10 +1348,10 @@
           packaging: { style: 'flipchip', selectedLayer: 'die', stressTest: false }
         },
         game: {
-          phase: 'lobby', // 'lobby' | 'playing' | 'victory'
-          levelIdx: 0,    // 0..4
-          partIdx: 0,     // index in current level's shuffled challenges
-          runLevels: [],  // pre-shuffled once per new game run
+          phase: 'lobby',
+          levelIdx: 0,
+          partIdx: 0,
+          runLevels: [],
           challenges: [],
           runXp: 0,
           mistakes: 0,
@@ -1372,7 +1359,6 @@
           levelStartTime: 0,
           elapsedMs: 0,
           lastPenaltyMsg: '',
-          // Per-challenge transient state
           cState: {}
         }
       };
@@ -1469,18 +1455,18 @@
       // =========================================================================
       function getCardMiniSvg(termId) {
         const icons = {
-          mosfet: `<svg viewBox="0 0 64 40" class="w-11 h-7"><rect x="6" y="24" width="52" height="12" rx="2" fill="#F0F5FB" stroke="#1E5090" stroke-width="1.4"/><rect x="20" y="12" width="24" height="5" rx="1" fill="#16181A"/><line x1="32" y1="4" x2="32" y2="12" stroke="#16181A" stroke-width="1.6"/><line x1="14" y1="16" x2="14" y2="24" stroke="#555B64" stroke-width="1.6"/><line x1="50" y1="16" x2="50" y2="24" stroke="#555B64" stroke-width="1.6"/></svg>`,
-          cmos: `<svg viewBox="0 0 64 40" class="w-11 h-7"><circle cx="32" cy="11" r="6" fill="#F0F5FB" stroke="#1E5090" stroke-width="1.5"/><circle cx="32" cy="29" r="6" fill="#F7F7F4" stroke="#16181A" stroke-width="1.5"/><line x1="32" y1="17" x2="32" y2="23" stroke="#16181A" stroke-width="1.5"/><line x1="12" y1="20" x2="26" y2="20" stroke="#555B64" stroke-width="1.5"/><line x1="32" y1="20" x2="52" y2="20" stroke="#555B64" stroke-width="1.5"/></svg>`,
-          rtl: `<svg viewBox="0 0 64 40" class="w-11 h-7"><rect x="8" y="10" width="14" height="20" rx="2" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><polygon points="27,13 38,20 27,27" fill="#F0F5FB" stroke="#1E5090" stroke-width="1.4"/><rect x="42" y="10" width="14" height="20" rx="2" fill="#F7F7F4" stroke="#16181A" stroke-width="1.4"/><line x1="22" y1="20" x2="27" y2="20" stroke="#555B64" stroke-width="1.4"/><line x1="38" y1="20" x2="42" y2="20" stroke="#555B64" stroke-width="1.4"/></svg>`,
-          eda: `<svg viewBox="0 0 64 40" class="w-11 h-7"><rect x="6" y="12" width="12" height="16" rx="2" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><rect x="26" y="12" width="12" height="16" rx="2" fill="#F0F5FB" stroke="#1E5090" stroke-width="1.4"/><rect x="46" y="12" width="12" height="16" rx="2" fill="#16181A"/><path d="M18 20h8M38 20h8" stroke="#555B64" stroke-width="1.4"/></svg>`,
-          asic: `<svg viewBox="0 0 64 40" class="w-11 h-7"><rect x="14" y="6" width="36" height="28" rx="3" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><rect x="20" y="12" width="10" height="16" rx="1.5" fill="#1E5090"/><rect x="33" y="12" width="11" height="7" rx="1.5" fill="#CBD5E1"/><rect x="33" y="21" width="11" height="7" rx="1.5" fill="#E2E8F0"/></svg>`,
-          fpga: `<svg viewBox="0 0 64 40" class="w-11 h-7"><g fill="#F0F5FB" stroke="#1E5090" stroke-width="1.2"><rect x="12" y="6" width="10" height="10" rx="1.5"/><rect x="27" y="6" width="10" height="10" rx="1.5"/><rect x="42" y="6" width="10" height="10" rx="1.5"/><rect x="12" y="24" width="10" height="10" rx="1.5"/><rect x="27" y="24" width="10" height="10" rx="1.5"/><rect x="42" y="24" width="10" height="10" rx="1.5"/></g><line x1="10" y1="20" x2="54" y2="20" stroke="#555B64" stroke-width="1.2" stroke-dasharray="3 2"/></svg>`,
-          soc: `<svg viewBox="0 0 64 40" class="w-11 h-7"><rect x="10" y="4" width="44" height="32" rx="3" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><rect x="14" y="8" width="16" height="11" rx="1.5" fill="#16181A"/><rect x="33" y="8" width="17" height="11" rx="1.5" fill="#1E5090"/><rect x="14" y="22" width="10" height="10" rx="1.5" fill="#94A3B8"/><rect x="27" y="22" width="23" height="10" rx="1.5" fill="#CBD5E1"/></svg>`,
-          tapeout: `<svg viewBox="0 0 64 40" class="w-11 h-7"><rect x="14" y="6" width="36" height="28" rx="3" fill="#F7F7F4" stroke="#16181A" stroke-width="1.4"/><path d="M23 20l6 6 12-12" fill="none" stroke="#1E5090" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-          wafer: `<svg viewBox="0 0 64 40" class="w-11 h-7"><circle cx="32" cy="20" r="16" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><path d="M22 10v20M32 5v30M42 10v20M17 20h30M21 12h22M21 28h22" stroke="#1E5090" stroke-width="0.9" opacity="0.7"/></svg>`,
-          lithography: `<svg viewBox="0 0 64 40" class="w-11 h-7"><polygon points="24,4 40,4 48,26 16,26" fill="#EFF6FF"/><rect x="18" y="12" width="28" height="4" rx="1" fill="#16181A"/><rect x="24" y="12" width="6" height="4" fill="#93C5FD"/><rect x="35" y="12" width="5" height="4" fill="#93C5FD"/><rect x="12" y="26" width="40" height="9" rx="1.5" fill="#555B64"/></svg>`,
-          yield: `<svg viewBox="0 0 64 40" class="w-11 h-7"><g><rect x="14" y="7" width="10" height="10" rx="1.5" fill="#1E5090"/><rect x="27" y="7" width="10" height="10" rx="1.5" fill="#1E5090"/><rect x="40" y="7" width="10" height="10" rx="1.5" fill="#C9413A"/><rect x="14" y="21" width="10" height="10" rx="1.5" fill="#1E5090"/><rect x="27" y="21" width="10" height="10" rx="1.5" fill="#1E5090"/><rect x="40" y="21" width="10" height="10" rx="1.5" fill="#1E5090"/></g></svg>`,
-          packaging: `<svg viewBox="0 0 64 40" class="w-11 h-7"><rect x="14" y="8" width="36" height="6" rx="1.5" fill="#555B64"/><rect x="20" y="14" width="24" height="7" rx="1" fill="#1E5090"/><rect x="10" y="21" width="44" height="6" rx="1.5" fill="#16181A"/><circle cx="18" cy="31" r="2.2" fill="#94A3B8"/><circle cx="27" cy="31" r="2.2" fill="#94A3B8"/><circle cx="37" cy="31" r="2.2" fill="#94A3B8"/><circle cx="46" cy="31" r="2.2" fill="#94A3B8"/></svg>`
+          mosfet: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="6" y="24" width="52" height="12" rx="2" fill="#F0F5FB" stroke="#1E5090" stroke-width="1.4"/><rect x="20" y="12" width="24" height="5" rx="1" fill="#16181A"/><line x1="32" y1="4" x2="32" y2="12" stroke="#16181A" stroke-width="1.6"/><line x1="14" y1="16" x2="14" y2="24" stroke="#555B64" stroke-width="1.6"/><line x1="50" y1="16" x2="50" y2="24" stroke="#555B64" stroke-width="1.6"/></svg>`,
+          cmos: `<svg viewBox="0 0 64 40" class="w-12 h-8"><circle cx="32" cy="11" r="6" fill="#F0F5FB" stroke="#1E5090" stroke-width="1.5"/><circle cx="32" cy="29" r="6" fill="#F7F7F4" stroke="#16181A" stroke-width="1.5"/><line x1="32" y1="17" x2="32" y2="23" stroke="#16181A" stroke-width="1.5"/><line x1="12" y1="20" x2="26" y2="20" stroke="#555B64" stroke-width="1.5"/><line x1="32" y1="20" x2="52" y2="20" stroke="#555B64" stroke-width="1.5"/></svg>`,
+          rtl: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="8" y="10" width="14" height="20" rx="2" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><polygon points="27,13 38,20 27,27" fill="#F0F5FB" stroke="#1E5090" stroke-width="1.4"/><rect x="42" y="10" width="14" height="20" rx="2" fill="#F7F7F4" stroke="#16181A" stroke-width="1.4"/><line x1="22" y1="20" x2="27" y2="20" stroke="#555B64" stroke-width="1.4"/><line x1="38" y1="20" x2="42" y2="20" stroke="#555B64" stroke-width="1.4"/></svg>`,
+          eda: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="6" y="12" width="12" height="16" rx="2" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><rect x="26" y="12" width="12" height="16" rx="2" fill="#F0F5FB" stroke="#1E5090" stroke-width="1.4"/><rect x="46" y="12" width="12" height="16" rx="2" fill="#16181A"/><path d="M18 20h8M38 20h8" stroke="#555B64" stroke-width="1.4"/></svg>`,
+          asic: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="14" y="6" width="36" height="28" rx="3" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><rect x="20" y="12" width="10" height="16" rx="1.5" fill="#1E5090"/><rect x="33" y="12" width="11" height="7" rx="1.5" fill="#CBD5E1"/><rect x="33" y="21" width="11" height="7" rx="1.5" fill="#E2E8F0"/></svg>`,
+          fpga: `<svg viewBox="0 0 64 40" class="w-12 h-8"><g fill="#F0F5FB" stroke="#1E5090" stroke-width="1.2"><rect x="12" y="6" width="10" height="10" rx="1.5"/><rect x="27" y="6" width="10" height="10" rx="1.5"/><rect x="42" y="6" width="10" height="10" rx="1.5"/><rect x="12" y="24" width="10" height="10" rx="1.5"/><rect x="27" y="24" width="10" height="10" rx="1.5"/><rect x="42" y="24" width="10" height="10" rx="1.5"/></g><line x1="10" y1="20" x2="54" y2="20" stroke="#555B64" stroke-width="1.2" stroke-dasharray="3 2"/></svg>`,
+          soc: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="10" y="4" width="44" height="32" rx="3" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><rect x="14" y="8" width="16" height="11" rx="1.5" fill="#16181A"/><rect x="33" y="8" width="17" height="11" rx="1.5" fill="#1E5090"/><rect x="14" y="22" width="10" height="10" rx="1.5" fill="#94A3B8"/><rect x="27" y="22" width="23" height="10" rx="1.5" fill="#CBD5E1"/></svg>`,
+          tapeout: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="14" y="6" width="36" height="28" rx="3" fill="#F7F7F4" stroke="#16181A" stroke-width="1.4"/><path d="M23 20l6 6 12-12" fill="none" stroke="#1E5090" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+          wafer: `<svg viewBox="0 0 64 40" class="w-12 h-8"><circle cx="32" cy="20" r="16" fill="#F7F7F4" stroke="#555B64" stroke-width="1.4"/><path d="M22 10v20M32 5v30M42 10v20M17 20h30M21 12h22M21 28h22" stroke="#1E5090" stroke-width="0.9" opacity="0.7"/></svg>`,
+          lithography: `<svg viewBox="0 0 64 40" class="w-12 h-8"><polygon points="24,4 40,4 48,26 16,26" fill="#EFF6FF"/><rect x="18" y="12" width="28" height="4" rx="1" fill="#16181A"/><rect x="24" y="12" width="6" height="4" fill="#93C5FD"/><rect x="35" y="12" width="5" height="4" fill="#93C5FD"/><rect x="12" y="26" width="40" height="9" rx="1.5" fill="#555B64"/></svg>`,
+          yield: `<svg viewBox="0 0 64 40" class="w-12 h-8"><g><rect x="14" y="7" width="10" height="10" rx="1.5" fill="#1E5090"/><rect x="27" y="7" width="10" height="10" rx="1.5" fill="#1E5090"/><rect x="40" y="7" width="10" height="10" rx="1.5" fill="#C9413A"/><rect x="14" y="21" width="10" height="10" rx="1.5" fill="#1E5090"/><rect x="27" y="21" width="10" height="10" rx="1.5" fill="#1E5090"/><rect x="40" y="21" width="10" height="10" rx="1.5" fill="#1E5090"/></g></svg>`,
+          packaging: `<svg viewBox="0 0 64 40" class="w-12 h-8"><rect x="14" y="8" width="36" height="6" rx="1.5" fill="#555B64"/><rect x="20" y="14" width="24" height="7" rx="1" fill="#1E5090"/><rect x="10" y="21" width="44" height="6" rx="1.5" fill="#16181A"/><circle cx="18" cy="31" r="2.2" fill="#94A3B8"/><circle cx="27" cy="31" r="2.2" fill="#94A3B8"/><circle cx="37" cy="31" r="2.2" fill="#94A3B8"/><circle cx="46" cy="31" r="2.2" fill="#94A3B8"/></svg>`
         };
         return icons[termId] || '';
       }
@@ -1541,22 +1527,22 @@
           const explored = state.exploredIds.has(item.id);
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = 'term-card text-left bg-white border border-[#E6E6E2] rounded-lg p-5 flex flex-col justify-between gap-4 focus:outline-none focus:ring-1 focus:ring-[#16181A] cursor-pointer';
+          card.className = 'term-card text-left bg-white border border-[#E6E6E2] rounded-lg p-6 flex flex-col justify-between gap-5 focus:outline-none focus:ring-1 focus:ring-[#16181A] cursor-pointer';
           card.innerHTML = `
             <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <div class="p-1.5 rounded-md bg-[#F7F7F4] border border-[#E6E6E2]">
+              <div class="flex items-start justify-between gap-2 mb-3.5">
+                <div class="p-2 rounded-md bg-[#F7F7F4] border border-[#E6E6E2]">
                   ${getCardMiniSvg(item.id)}
                 </div>
-                <span class="text-[11px] font-medium ${explored ? 'text-emerald-700' : 'text-[#838992]'}">
+                <span class="text-xs font-medium ${explored ? 'text-emerald-700' : 'text-[#838992]'}">
                   ${explored ? 'Done' : cat.label}
                 </span>
               </div>
-              <h3 class="text-base font-semibold text-[#16181A] tracking-tight">${item.term}</h3>
-              <p class="text-[11px] text-[#838992] mt-0.5 mb-2">${item.fullName}</p>
-              <p class="text-sm text-[#555B64] leading-snug">${item.shortHook}</p>
+              <h3 class="text-lg font-semibold text-[#16181A] tracking-tight">${item.term}</h3>
+              <p class="text-xs text-[#838992] mt-0.5 mb-2.5">${item.fullName}</p>
+              <p class="text-[15px] text-[#555B64] leading-relaxed">${item.shortHook}</p>
             </div>
-            <div class="pt-3 border-t border-[#F0F0EC] flex items-center justify-between text-xs font-medium text-[#16181A]">
+            <div class="pt-3.5 border-t border-[#F0F0EC] flex items-center justify-between text-sm font-medium text-[#16181A]">
               <span>Open lab</span>
               <span aria-hidden="true">&rarr;</span>
             </div>
@@ -1579,29 +1565,29 @@
         stages.forEach((st) => {
           const stageTerms = TERMS.filter(t => t.stage === st.num);
           const col = document.createElement('div');
-          col.className = 'rounded-lg border border-[#E6E6E2] bg-[#F7F7F4] p-4 flex flex-col gap-3';
+          col.className = 'rounded-lg border border-[#E6E6E2] bg-[#F7F7F4] p-5 flex flex-col gap-3.5';
           col.innerHTML = `
             <div>
-              <h4 class="text-sm font-semibold text-[#16181A]">${st.title}</h4>
-              <p class="text-xs text-[#838992]">${st.sub}</p>
+              <h4 class="text-base font-semibold text-[#16181A]">${st.title}</h4>
+              <p class="text-sm text-[#838992]">${st.sub}</p>
             </div>
-            <div class="flex flex-col gap-2" data-stage-list="${st.num}"></div>
+            <div class="flex flex-col gap-2.5" data-stage-list="${st.num}"></div>
           `;
           const listEl = col.querySelector(`[data-stage-list="${st.num}"]`);
           stageTerms.forEach(item => {
             const explored = state.exploredIds.has(item.id);
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'w-full text-left p-3 rounded-md bg-white border border-[#E6E6E2] hover:border-[#16181A] transition flex items-center justify-between gap-2 cursor-pointer';
+            btn.className = 'w-full text-left p-3.5 rounded-md bg-white border border-[#E6E6E2] hover:border-[#16181A] transition flex items-center justify-between gap-2 cursor-pointer';
             btn.innerHTML = `
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-sm font-semibold text-[#16181A]">${item.term}</span>
-                  ${explored ? '<span class="text-[10px] text-emerald-700 font-medium">Done</span>' : ''}
+                <div class="flex items-center gap-2">
+                  <span class="text-base font-semibold text-[#16181A]">${item.term}</span>
+                  ${explored ? '<span class="text-xs text-emerald-700 font-medium">Done</span>' : ''}
                 </div>
-                <p class="text-[11px] text-[#555B64] truncate">${item.shortHook}</p>
+                <p class="text-xs text-[#555B64] truncate mt-0.5">${item.shortHook}</p>
               </div>
-              <span class="text-xs text-[#1E5090] font-medium shrink-0">&rarr;</span>
+              <span class="text-sm text-[#1E5090] font-medium shrink-0">&rarr;</span>
             `;
             btn.addEventListener('click', () => { sfx.click(); openTermModal(item.id); });
             listEl.appendChild(btn);
@@ -1626,8 +1612,8 @@
         document.getElementById('boardView').classList.toggle('hidden', mode !== 'board');
         document.getElementById('heroBanner').classList.toggle('hidden', mode === 'game' || mode === 'board');
 
-        const inactiveCls = 'py-3.5 text-xs font-medium border-b-2 border-transparent text-[#555B64] hover:text-[#16181A] whitespace-nowrap transition cursor-pointer';
-        const activeCls = 'py-3.5 text-xs font-semibold border-b-2 border-[#16181A] text-[#16181A] whitespace-nowrap transition cursor-pointer';
+        const inactiveCls = 'py-4 text-sm font-medium border-b-2 border-transparent text-[#555B64] hover:text-[#16181A] whitespace-nowrap transition cursor-pointer';
+        const activeCls = 'py-4 text-sm font-semibold border-b-2 border-[#16181A] text-[#16181A] whitespace-nowrap transition cursor-pointer';
 
         document.getElementById('btnViewGrid').className = mode === 'grid' ? activeCls : inactiveCls;
         document.getElementById('btnViewFlow').className = mode === 'flow' ? activeCls : inactiveCls;
@@ -1671,18 +1657,18 @@
       function renderLeaderboardView() {
         const tbody = document.getElementById('leaderboardBody');
         if (state.leaderboard.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-[#838992]">No runs recorded yet. Play the Chip Factory Game to post the first score.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="6" class="py-12 text-center text-sm text-[#838992]">No runs recorded yet. Play the Chip Factory Game to post the first score.</td></tr>`;
         } else {
           tbody.innerHTML = state.leaderboard.map((row, idx) => {
             const isMe = state.playerName && row.name.toLowerCase() === state.playerName.toLowerCase();
             return `
               <tr class="${isMe ? 'bg-[#F0F5FB]/70' : 'hover:bg-[#FAFAF8]'}">
-                <td class="py-3 pl-6 pr-3 font-mono-tech text-xs font-semibold ${idx === 0 ? 'text-[#1E5090]' : 'text-[#838992]'}">#${idx + 1}</td>
-                <td class="py-3 px-3 font-medium text-[#16181A]">${row.name}</td>
-                <td class="py-3 px-3 text-xs text-[#555B64]">${row.title}</td>
-                <td class="py-3 px-3 text-right font-mono-tech text-xs font-semibold text-[#16181A]">${row.xp} XP</td>
-                <td class="py-3 px-3 text-right font-mono-tech text-xs text-[#555B64]">${row.levels}/5</td>
-                <td class="py-3 pl-3 pr-6 text-right font-mono-tech text-xs text-[#555B64]">${formatTimeMs(row.timeMs)}</td>
+                <td class="py-3.5 pl-6 pr-3 font-mono-tech text-sm font-semibold ${idx === 0 ? 'text-[#1E5090]' : 'text-[#838992]'}">#${idx + 1}</td>
+                <td class="py-3.5 px-3 font-medium text-[#16181A]">${row.name}</td>
+                <td class="py-3.5 px-3 text-sm text-[#555B64]">${row.title}</td>
+                <td class="py-3.5 px-3 text-right font-mono-tech text-sm font-semibold text-[#16181A]">${row.xp} XP</td>
+                <td class="py-3.5 px-3 text-right font-mono-tech text-sm text-[#555B64]">${row.levels}/5</td>
+                <td class="py-3.5 pl-3 pr-6 text-right font-mono-tech text-sm text-[#555B64]">${formatTimeMs(row.timeMs)}</td>
               </tr>
             `;
           }).join('');
@@ -1803,7 +1789,6 @@
           return;
         }
 
-        // Level Cleared! Award Base XP + Speed Bonus
         const levelSec = Math.max(1, (Date.now() - g.levelStartTime) / 1000);
         const speedBonus = Math.max(0, Math.round((meta.parSec - levelSec) * 4));
         const earned = meta.baseXp + speedBonus;
@@ -1814,7 +1799,6 @@
           sfx.success();
           startLevel(g.levelIdx + 1, '');
         } else {
-          // Completed all 5 Levels!
           stopGameStopwatch();
           g.elapsedMs = Date.now() - g.startTime;
           g.phase = 'victory';
@@ -1836,52 +1820,51 @@
           playerPill.classList.add('hidden');
         }
 
-        // 5-Level Stepper
         const stepper = document.getElementById('gameStepper');
         stepper.innerHTML = `
-          <div class="flex items-center gap-5">
+          <div class="flex items-center gap-6">
             ${LEVEL_META.map((lv, idx) => {
               const done = g.phase === 'victory' || (g.phase === 'playing' && g.levelIdx > idx);
               const active = g.phase === 'playing' && g.levelIdx === idx;
               return `
-                <span class="text-xs whitespace-nowrap ${done ? 'text-emerald-700 font-medium' : active ? 'text-[#16181A] font-semibold underline underline-offset-4' : 'text-[#838992]'}">
+                <span class="text-sm whitespace-nowrap ${done ? 'text-emerald-700 font-medium' : active ? 'text-[#16181A] font-semibold underline underline-offset-4' : 'text-[#838992]'}">
                   L${lv.num}. ${lv.name.split(': ')[1]}
                 </span>
               `;
             }).join('')}
           </div>
-          ${g.phase === 'playing' ? `<span class="font-mono-tech text-xs text-[#838992] shrink-0">Part ${g.partIdx + 1} / ${g.challenges.length}</span>` : ''}
+          ${g.phase === 'playing' ? `<span class="font-mono-tech text-sm text-[#838992] shrink-0">Part ${g.partIdx + 1} / ${g.challenges.length}</span>` : ''}
         `;
 
         const stage = document.getElementById('gameStage');
         stage.innerHTML = '';
 
-        // PHASE 1: LOBBY (Ask Name Before Starting)
+        // PHASE 1: LOBBY
         if (g.phase === 'lobby') {
           stage.innerHTML = `
-            <div class="max-w-2xl mx-auto w-full bg-white border border-[#E6E6E2] rounded-lg p-6 sm:p-8 space-y-6">
+            <div class="max-w-3xl mx-auto w-full bg-white border border-[#E6E6E2] rounded-lg p-7 sm:p-9 space-y-6">
               <div>
-                <h3 class="font-serif-ed text-2xl sm:text-3xl font-semibold text-[#16181A]">Enter your name to begin</h3>
-                <p class="text-sm text-[#555B64] mt-1.5 leading-relaxed">
+                <h3 class="font-serif-ed text-3xl sm:text-4xl font-semibold text-[#16181A]">Enter your name to begin</h3>
+                <p class="text-base text-[#555B64] mt-2 leading-relaxed">
                   Clear all five semiconductor engineering levels as fast as you can. Faster times award bonus XP and higher titles on the leaderboard.
                 </p>
               </div>
 
               <div class="space-y-2">
-                <label for="playerNameInput" class="block text-xs font-semibold text-[#16181A]">Player name</label>
-                <input id="playerNameInput" type="text" maxlength="24" value="${state.playerName}" placeholder="Enter your name" class="w-full px-3.5 py-2.5 text-sm bg-[#FAFAF8] border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#16181A] focus:bg-white transition" />
+                <label for="playerNameInput" class="block text-sm font-semibold text-[#16181A]">Player name</label>
+                <input id="playerNameInput" type="text" maxlength="24" value="${state.playerName}" placeholder="Enter your name" class="w-full px-4 py-3 text-base bg-[#FAFAF8] border border-[#E6E6E2] rounded-lg focus:outline-none focus:border-[#16181A] focus:bg-white transition" />
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div class="p-3.5 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                <div class="p-4 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
                   <div class="font-semibold text-[#16181A]">Levels 1 &amp; 2</div>
                   <p class="text-[#555B64] mt-1">Hints enabled and retries allowed while you warm up.</p>
                 </div>
-                <div class="p-3.5 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
+                <div class="p-4 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
                   <div class="font-semibold text-[#16181A]">Levels 3 &amp; 4</div>
                   <p class="text-[#555B64] mt-1">No hints. Any wrong answer restarts that level from Part 1.</p>
                 </div>
-                <div class="p-3.5 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
+                <div class="p-4 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
                   <div class="font-semibold text-[#16181A]">Level 5 Gauntlet</div>
                   <p class="text-[#555B64] mt-1">No hints. Any wrong answer sends you back to Level 4, Part 1.</p>
                 </div>
@@ -1891,7 +1874,7 @@
                 <button id="btnStartFactoryRun" type="button" class="spec-btn spec-lg spec-accent">
                   <span>Start Timed Run &rarr;</span>
                 </button>
-                <button id="btnLobbyLeaderboard" type="button" class="text-xs font-medium text-[#555B64] hover:text-[#16181A] underline underline-offset-4 cursor-pointer">
+                <button id="btnLobbyLeaderboard" type="button" class="text-sm font-medium text-[#555B64] hover:text-[#16181A] underline underline-offset-4 cursor-pointer">
                   View Leaderboard
                 </button>
               </div>
@@ -1920,27 +1903,27 @@
         if (g.phase === 'victory') {
           const title = getRankTitle(g.runXp);
           stage.innerHTML = `
-            <div class="max-w-xl mx-auto w-full text-center bg-white border border-[#E6E6E2] rounded-lg p-8">
-              <div class="font-mono-tech text-xs font-semibold text-emerald-700">ALL 5 LEVELS CLEARED</div>
-              <h3 class="font-serif-ed text-3xl font-semibold text-[#16181A] mt-2">${state.playerName}: ${title}</h3>
-              <p class="text-sm text-[#555B64] mt-2">
+            <div class="max-w-2xl mx-auto w-full text-center bg-white border border-[#E6E6E2] rounded-lg p-9">
+              <div class="font-mono-tech text-sm font-semibold text-emerald-700">ALL 5 LEVELS CLEARED</div>
+              <h3 class="font-serif-ed text-4xl font-semibold text-[#16181A] mt-2">${state.playerName}: ${title}</h3>
+              <p class="text-base text-[#555B64] mt-2">
                 Your run has been posted to the Factory Leaderboard.
               </p>
-              <div class="mt-6 grid grid-cols-3 gap-3">
-                <div class="p-3.5 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
-                  <div class="text-[11px] text-[#838992]">Run XP</div>
-                  <div class="font-mono-tech text-xl font-semibold text-[#1E5090] mt-0.5">${g.runXp}</div>
+              <div class="mt-6 grid grid-cols-3 gap-4">
+                <div class="p-4 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
+                  <div class="text-xs text-[#838992]">Run XP</div>
+                  <div class="font-mono-tech text-2xl font-semibold text-[#1E5090] mt-1">${g.runXp}</div>
                 </div>
-                <div class="p-3.5 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
-                  <div class="text-[11px] text-[#838992]">Total Time</div>
-                  <div class="font-mono-tech text-xl font-semibold text-[#16181A] mt-0.5">${formatTimeMs(g.elapsedMs)}</div>
+                <div class="p-4 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
+                  <div class="text-xs text-[#838992]">Total Time</div>
+                  <div class="font-mono-tech text-2xl font-semibold text-[#16181A] mt-1">${formatTimeMs(g.elapsedMs)}</div>
                 </div>
-                <div class="p-3.5 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
-                  <div class="text-[11px] text-[#838992]">Mistakes</div>
-                  <div class="font-mono-tech text-xl font-semibold text-[#16181A] mt-0.5">${g.mistakes}</div>
+                <div class="p-4 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2]">
+                  <div class="text-xs text-[#838992]">Mistakes</div>
+                  <div class="font-mono-tech text-2xl font-semibold text-[#16181A] mt-1">${g.mistakes}</div>
                 </div>
               </div>
-              <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <div class="mt-7 flex flex-wrap justify-center gap-3">
                 <button id="btnVicBoard" type="button" class="spec-btn spec-lg spec-accent"><span>View Leaderboard</span></button>
                 <button id="btnVicReplay" type="button" class="spec-btn spec-lg spec-light"><span>Play Again</span></button>
               </div>
@@ -1957,48 +1940,47 @@
         const cs = g.cState;
 
         const penaltyNoticeHtml = g.lastPenaltyMsg ? `
-          <div class="mb-4 px-4 py-2.5 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-xs font-medium text-[#991B1B]">
+          <div class="mb-4 px-4 py-3 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-sm font-medium text-[#991B1B]">
             ${g.lastPenaltyMsg}
           </div>
         ` : '';
 
         const headerMetaHtml = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="font-mono-tech text-[11px] text-[#838992]">${meta.name} / Part ${g.partIdx + 1} of ${g.challenges.length}</span>
-            <span class="text-[11px] font-medium ${meta.hints ? 'text-[#555B64]' : 'text-[#C9413A]'}">${meta.ruleText}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="font-mono-tech text-xs text-[#838992]">${meta.name} / Part ${g.partIdx + 1} of ${g.challenges.length}</span>
+            <span class="text-xs font-medium ${meta.hints ? 'text-[#555B64]' : 'text-[#C9413A]'}">${meta.ruleText}</span>
           </div>
         `;
 
-        // --- LEVEL 1 INTERACTIVE CHALLENGES ---
         if (ch.type === 'l1_fpga') {
           const out = cs.gate === 'AND' ? (cs.inA & cs.inB) : cs.gate === 'XOR' ? (cs.inA ^ cs.inB) : (cs.inA | cs.inB);
           const solved = out === 1;
           stage.innerHTML = `
-            <div class="max-w-2xl mx-auto w-full">
+            <div class="max-w-3xl mx-auto w-full">
               ${penaltyNoticeHtml}
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-6">
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-7">
                 ${headerMetaHtml}
-                <h4 class="font-serif-ed text-xl font-semibold text-[#16181A]">${ch.title}</h4>
-                <p class="text-sm text-[#555B64] mt-1">Pin A is <strong class="font-mono-tech text-[#16181A]">1</strong> and Pin B is <strong class="font-mono-tech text-[#16181A]">0</strong>. Select a LUT gate so the output LED turns ON (1).</p>
-                ${meta.hints ? `<p class="text-xs text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
+                <h4 class="font-serif-ed text-2xl font-semibold text-[#16181A]">${ch.title}</h4>
+                <p class="text-base text-[#555B64] mt-1.5">Pin A is <strong class="font-mono-tech text-[#16181A]">1</strong> and Pin B is <strong class="font-mono-tech text-[#16181A]">0</strong>. Select a LUT gate so the output LED turns ON (1).</p>
+                ${meta.hints ? `<p class="text-sm text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
 
-                <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
-                  <div class="flex flex-col gap-2">
-                    <div class="px-4 py-2 rounded-md bg-[#EDF5F0] border border-[#BDD9C7] font-mono-tech text-xs font-semibold text-[#1D5238]">PIN A = 1</div>
-                    <div class="px-4 py-2 rounded-md bg-[#F7F7F4] border border-[#E6E6E2] font-mono-tech text-xs font-semibold text-[#555B64]">PIN B = 0</div>
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-5">
+                  <div class="flex flex-col gap-2.5">
+                    <div class="px-4 py-2.5 rounded-md bg-[#EDF5F0] border border-[#BDD9C7] font-mono-tech text-sm font-semibold text-[#1D5238]">PIN A = 1</div>
+                    <div class="px-4 py-2.5 rounded-md bg-[#F7F7F4] border border-[#E6E6E2] font-mono-tech text-sm font-semibold text-[#555B64]">PIN B = 0</div>
                   </div>
-                  <span class="font-mono-tech text-lg text-[#838992]">&rarr;</span>
+                  <span class="font-mono-tech text-xl text-[#838992]">&rarr;</span>
                   <div class="p-4 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2] text-center">
-                    <div class="text-[10px] font-mono-tech text-[#838992] mb-2">LUT GATE</div>
-                    <div class="flex gap-1.5 justify-center">
+                    <div class="text-xs font-mono-tech text-[#838992] mb-2">LUT GATE</div>
+                    <div class="flex gap-2 justify-center">
                       ${['AND', 'XOR', 'OR'].map(gt => `
-                        <button type="button" data-g-gate="${gt}" class="px-3 py-1.5 rounded-md font-mono-tech text-xs font-semibold border transition cursor-pointer ${cs.gate === gt ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#16181A] border-[#E6E6E2] hover:border-[#16181A]'}">${gt}</button>
+                        <button type="button" data-g-gate="${gt}" class="px-3.5 py-2 rounded-md font-mono-tech text-sm font-semibold border transition cursor-pointer ${cs.gate === gt ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#16181A] border-[#E6E6E2] hover:border-[#16181A]'}">${gt}</button>
                       `).join('')}
                     </div>
                   </div>
-                  <span class="font-mono-tech text-lg text-[#838992]">&rarr;</span>
-                  <div class="w-20 h-20 rounded-full flex flex-col items-center justify-center border-2 font-mono-tech font-semibold ${solved ? 'bg-[#EDF5F0] border-emerald-600 text-emerald-800' : 'bg-[#F7F7F4] border-[#D4D4CE] text-[#838992]'}">
-                    <span class="text-[10px]">LED</span><span class="text-lg">${out}</span>
+                  <span class="font-mono-tech text-xl text-[#838992]">&rarr;</span>
+                  <div class="w-24 h-24 rounded-full flex flex-col items-center justify-center border-2 font-mono-tech font-semibold ${solved ? 'bg-[#EDF5F0] border-emerald-600 text-emerald-800' : 'bg-[#F7F7F4] border-[#D4D4CE] text-[#838992]'}">
+                    <span class="text-xs">LED</span><span class="text-xl">${out}</span>
                   </div>
                 </div>
               </div>
@@ -2020,13 +2002,13 @@
           const sum = cs.a + cs.b;
           const solved = cs.regOut === cs.target;
           stage.innerHTML = `
-            <div class="max-w-2xl mx-auto w-full">
+            <div class="max-w-3xl mx-auto w-full">
               ${penaltyNoticeHtml}
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-6">
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-7">
                 ${headerMetaHtml}
-                <h4 class="font-serif-ed text-xl font-semibold text-[#16181A]">${ch.title}</h4>
-                <p class="text-sm text-[#555B64] mt-1">Scrub Inputs A and B so their sum equals <strong>${cs.target}</strong>, then pulse the clock.</p>
-                ${meta.hints ? `<p class="text-xs text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
+                <h4 class="font-serif-ed text-2xl font-semibold text-[#16181A]">${ch.title}</h4>
+                <p class="text-base text-[#555B64] mt-1.5">Scrub Inputs A and B so their sum equals <strong>${cs.target}</strong>, then pulse the clock.</p>
+                ${meta.hints ? `<p class="text-sm text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
 
                 <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                   <div class="space-y-3">
@@ -2034,14 +2016,14 @@
                     <div id="gRtlScrubB"></div>
                   </div>
                   <div class="p-4 rounded-lg bg-[#F0F5FB] border border-[#BCD1EB] text-center">
-                    <div class="text-[10px] font-mono-tech text-[#1E5090]">A + B</div>
-                    <div id="gRtlSum" class="font-mono-tech text-2xl font-semibold text-[#16181A] my-1.5">${sum}</div>
+                    <div class="text-xs font-mono-tech text-[#1E5090]">A + B</div>
+                    <div id="gRtlSum" class="font-mono-tech text-3xl font-semibold text-[#16181A] my-2">${sum}</div>
                     <button id="gRtlPulse" type="button" class="spec-btn spec-sm w-full"><span>Pulse Clock (&uarr;)</span></button>
                   </div>
                   <div class="p-4 rounded-lg border text-center ${solved ? 'bg-[#EDF5F0] border-emerald-600' : 'bg-[#16181A] border-[#16181A] text-white'}">
-                    <div class="text-[10px] font-mono-tech ${solved ? 'text-emerald-800' : 'text-[#A1A1AA]'}">REGISTER</div>
-                    <div class="font-mono-tech text-3xl font-semibold my-1 ${solved ? 'text-emerald-800' : 'text-white'}">${cs.regOut}</div>
-                    <div class="text-[10px] font-mono-tech ${solved ? 'text-emerald-700' : 'text-[#838992]'}">Target: ${cs.target}</div>
+                    <div class="text-xs font-mono-tech ${solved ? 'text-emerald-800' : 'text-[#A1A1AA]'}">REGISTER</div>
+                    <div class="font-mono-tech text-3xl font-semibold my-1.5 ${solved ? 'text-emerald-800' : 'text-white'}">${cs.regOut}</div>
+                    <div class="text-xs font-mono-tech ${solved ? 'text-emerald-700' : 'text-[#838992]'}">Target: ${cs.target}</div>
                   </div>
                 </div>
               </div>
@@ -2075,23 +2057,23 @@
           const choices = ['Plasma Etch', 'Coat Photoresist', 'Strip Resist', 'Expose EUV Mask', 'Develop Stencil'];
           const solved = cs.picked.length === correctOrder.length;
           stage.innerHTML = `
-            <div class="max-w-2xl mx-auto w-full">
+            <div class="max-w-3xl mx-auto w-full">
               ${penaltyNoticeHtml}
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-6">
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-7">
                 ${headerMetaHtml}
-                <h4 class="font-serif-ed text-xl font-semibold text-[#16181A]">${ch.title}</h4>
-                <p class="text-sm text-[#555B64] mt-1">Click the five photolithography steps in order from #1 to #5.</p>
-                ${meta.hints ? `<p class="text-xs text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
+                <h4 class="font-serif-ed text-2xl font-semibold text-[#16181A]">${ch.title}</h4>
+                <p class="text-base text-[#555B64] mt-1.5">Click the five photolithography steps in order from #1 to #5.</p>
+                ${meta.hints ? `<p class="text-sm text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
 
-                <div class="mt-4 flex flex-wrap gap-2">
+                <div class="mt-5 flex flex-wrap gap-2.5">
                   ${choices.map(stepName => {
                     const idxP = cs.picked.indexOf(stepName);
                     const done = idxP !== -1;
-                    return `<button type="button" data-g-litho="${stepName}" class="px-3.5 py-2 rounded-md text-xs font-medium border transition cursor-pointer ${done ? 'bg-[#EDF5F0] border-[#BDD9C7] text-[#1D5238]' : 'bg-white border-[#E6E6E2] hover:border-[#16181A] text-[#16181A]'}" ${done ? 'disabled' : ''}>${done ? `#${idxP + 1} ` : ''}${stepName}</button>`;
+                    return `<button type="button" data-g-litho="${stepName}" class="px-4 py-2.5 rounded-md text-sm font-medium border transition cursor-pointer ${done ? 'bg-[#EDF5F0] border-[#BDD9C7] text-[#1D5238]' : 'bg-white border-[#E6E6E2] hover:border-[#16181A] text-[#16181A]'}" ${done ? 'disabled' : ''}>${done ? `#${idxP + 1} ` : ''}${stepName}</button>`;
                   }).join('')}
                 </div>
-                <div class="mt-4 p-3 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2] flex flex-wrap gap-1.5">
-                  ${correctOrder.map((_, i) => `<span class="px-2.5 py-1 rounded font-mono-tech text-[11px] ${cs.picked[i] ? 'bg-[#16181A] text-white' : 'bg-[#E6E6E2] text-[#838992]'}">${cs.picked[i] ? `${i + 1}. ${cs.picked[i]}` : `${i + 1}. ...`}</span>`).join('')}
+                <div class="mt-5 p-3.5 rounded-lg bg-[#F7F7F4] border border-[#E6E6E2] flex flex-wrap gap-2">
+                  ${correctOrder.map((_, i) => `<span class="px-3 py-1 rounded font-mono-tech text-xs ${cs.picked[i] ? 'bg-[#16181A] text-white' : 'bg-[#E6E6E2] text-[#838992]'}">${cs.picked[i] ? `${i + 1}. ${cs.picked[i]}` : `${i + 1}. ...`}</span>`).join('')}
                 </div>
               </div>
               <div class="mt-5 flex justify-end">
@@ -2127,18 +2109,18 @@
           let gridHtml = '';
           for (let i = 0; i < totalDies; i++) {
             const isBad = cs.badDies.includes(i);
-            gridHtml += `<button type="button" data-g-die="${i}" class="h-8 rounded font-mono-tech text-[10px] font-semibold transition ${isBad ? 'bg-[#C9413A] hover:bg-[#B2332D] text-white cursor-pointer' : 'bg-[#2D8A5B]/90 text-white/90 cursor-default'}">${isBad ? 'FIX' : 'OK'}</button>`;
+            gridHtml += `<button type="button" data-g-die="${i}" class="h-9 rounded font-mono-tech text-xs font-semibold transition ${isBad ? 'bg-[#C9413A] hover:bg-[#B2332D] text-white cursor-pointer' : 'bg-[#2D8A5B]/90 text-white/90 cursor-default'}">${isBad ? 'FIX' : 'OK'}</button>`;
           }
           stage.innerHTML = `
-            <div class="max-w-2xl mx-auto w-full">
+            <div class="max-w-3xl mx-auto w-full">
               ${penaltyNoticeHtml}
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-6">
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-7">
                 ${headerMetaHtml}
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <h4 class="font-serif-ed text-xl font-semibold text-[#16181A]">${ch.title}</h4>
-                  <span class="font-mono-tech text-xs">Yield: <strong class="text-emerald-700">${yPct}%</strong></span>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <h4 class="font-serif-ed text-2xl font-semibold text-[#16181A]">${ch.title}</h4>
+                  <span class="font-mono-tech text-sm">Yield: <strong class="text-emerald-700">${yPct}%</strong></span>
                 </div>
-                <div class="grid grid-cols-8 sm:grid-cols-11 gap-1.5 p-3 rounded-lg bg-[#16181A]">${gridHtml}</div>
+                <div class="grid grid-cols-8 sm:grid-cols-11 gap-1.5 p-3.5 rounded-lg bg-[#16181A]">${gridHtml}</div>
               </div>
               <div class="mt-5 flex justify-end">
                 <button id="btnChNext" type="button" class="spec-btn spec-lg ${solved ? 'spec-accent' : ''}" ${solved ? '' : 'disabled'}>
@@ -2166,21 +2148,21 @@
         if (ch.type === 'l1_pkg') {
           const solved = cs.pkgChoice === 'flipchip';
           stage.innerHTML = `
-            <div class="max-w-2xl mx-auto w-full">
+            <div class="max-w-3xl mx-auto w-full">
               ${penaltyNoticeHtml}
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-6">
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-7">
                 ${headerMetaHtml}
-                <h4 class="font-serif-ed text-xl font-semibold text-[#16181A]">${ch.title}</h4>
-                <p class="text-sm text-[#555B64] mt-1">Select the right package for a high-pin-count, 3.5 GHz AI SoC.</p>
-                ${meta.hints ? `<p class="text-xs text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
-                <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button type="button" data-g-pkg="wirebond" class="p-4 rounded-lg border text-left transition cursor-pointer ${cs.pkgChoice === 'wirebond' ? 'border-[#C9413A] bg-[#FEF2F2]' : 'border-[#E6E6E2] bg-white hover:border-[#16181A]'}">
-                    <div class="text-sm font-semibold text-[#16181A]">Basic Wire-Bond</div>
-                    <p class="text-xs text-[#555B64] mt-1">Perimeter wires suited for low-cost microcontrollers.</p>
+                <h4 class="font-serif-ed text-2xl font-semibold text-[#16181A]">${ch.title}</h4>
+                <p class="text-base text-[#555B64] mt-1.5">Select the right package for a high-pin-count, 3.5 GHz AI SoC.</p>
+                ${meta.hints ? `<p class="text-sm text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
+                <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <button type="button" data-g-pkg="wirebond" class="p-5 rounded-lg border text-left transition cursor-pointer ${cs.pkgChoice === 'wirebond' ? 'border-[#C9413A] bg-[#FEF2F2]' : 'border-[#E6E6E2] bg-white hover:border-[#16181A]'}">
+                    <div class="text-base font-semibold text-[#16181A]">Basic Wire-Bond</div>
+                    <p class="text-sm text-[#555B64] mt-1">Perimeter wires suited for low-cost microcontrollers.</p>
                   </button>
-                  <button type="button" data-g-pkg="flipchip" class="p-4 rounded-lg border text-left transition cursor-pointer ${cs.pkgChoice === 'flipchip' ? 'border-emerald-600 bg-[#EDF5F0]' : 'border-[#E6E6E2] bg-white hover:border-[#16181A]'}">
-                    <div class="text-sm font-semibold text-[#16181A]">Flip-Chip BGA + Heat Spreader</div>
-                    <p class="text-xs text-[#555B64] mt-1">Short micro-bumps across the die plus metal lid for heat removal.</p>
+                  <button type="button" data-g-pkg="flipchip" class="p-5 rounded-lg border text-left transition cursor-pointer ${cs.pkgChoice === 'flipchip' ? 'border-emerald-600 bg-[#EDF5F0]' : 'border-[#E6E6E2] bg-white hover:border-[#16181A]'}">
+                    <div class="text-base font-semibold text-[#16181A]">Flip-Chip BGA + Heat Spreader</div>
+                    <p class="text-sm text-[#555B64] mt-1">Short micro-bumps across the die plus metal lid for heat removal.</p>
                   </button>
                 </div>
               </div>
@@ -2202,17 +2184,16 @@
           return;
         }
 
-        // --- SCRUB TARGET CHALLENGE (Levels 2-5) ---
         if (ch.type === 'scrub_target') {
           stage.innerHTML = `
-            <div class="max-w-2xl mx-auto w-full">
+            <div class="max-w-3xl mx-auto w-full">
               ${penaltyNoticeHtml}
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-6 space-y-5">
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-7 space-y-5">
                 <div>
                   ${headerMetaHtml}
-                  <h4 class="font-serif-ed text-xl font-semibold text-[#16181A]">${ch.title}</h4>
-                  <p class="text-sm text-[#555B64] mt-1.5 leading-relaxed">${ch.prompt}</p>
-                  ${meta.hints && ch.hint ? `<p class="text-xs text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
+                  <h4 class="font-serif-ed text-2xl font-semibold text-[#16181A]">${ch.title}</h4>
+                  <p class="text-base text-[#555B64] mt-2 leading-relaxed">${ch.prompt}</p>
+                  ${meta.hints && ch.hint ? `<p class="text-sm text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
                 </div>
                 <div id="gScrubTargetMount" class="max-w-md"></div>
               </div>
@@ -2238,22 +2219,21 @@
           return;
         }
 
-        // --- SHUFFLED MCQ CHALLENGE (Levels 2-5) ---
         if (ch.type === 'mcq') {
           stage.innerHTML = `
-            <div class="max-w-2xl mx-auto w-full">
+            <div class="max-w-3xl mx-auto w-full">
               ${penaltyNoticeHtml}
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-6">
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-7">
                 ${headerMetaHtml}
-                <h4 class="font-serif-ed text-xl font-semibold text-[#16181A]">${ch.title}</h4>
-                <p class="text-sm text-[#555B64] mt-1.5 leading-relaxed">${ch.prompt}</p>
-                ${meta.hints && ch.hint ? `<p class="text-xs text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
+                <h4 class="font-serif-ed text-2xl font-semibold text-[#16181A]">${ch.title}</h4>
+                <p class="text-base text-[#555B64] mt-2 leading-relaxed">${ch.prompt}</p>
+                ${meta.hints && ch.hint ? `<p class="text-sm text-[#1E5090] mt-2">Hint: ${ch.hint}</p>` : ''}
 
-                <div class="mt-5 space-y-2.5">
+                <div class="mt-5 space-y-3">
                   ${cs.options.map((opt, idx) => {
                     const isPicked = cs.pickedIdx === idx;
                     return `
-                      <button type="button" data-g-mcq="${idx}" class="w-full text-left px-4 py-3 rounded-lg border text-sm font-medium transition cursor-pointer ${
+                      <button type="button" data-g-mcq="${idx}" class="w-full text-left px-4 py-3.5 rounded-lg border text-base font-medium transition cursor-pointer ${
                         isPicked && !opt.correct ? 'border-[#C9413A] bg-[#FEF2F2] text-[#991B1B]' : 'border-[#E6E6E2] bg-white hover:border-[#16181A] text-[#16181A]'
                       }">
                         ${opt.text}
@@ -2317,7 +2297,7 @@
           if (!relObj) return;
           const chip = document.createElement('button');
           chip.type = 'button';
-          chip.className = 'px-3 py-1 rounded-md bg-[#F7F7F4] hover:bg-[#16181A] hover:text-white border border-[#E6E6E2] text-xs font-medium text-[#16181A] transition cursor-pointer';
+          chip.className = 'px-3.5 py-1.5 rounded-md bg-[#F7F7F4] hover:bg-[#16181A] hover:text-white border border-[#E6E6E2] text-sm font-medium text-[#16181A] transition cursor-pointer';
           chip.textContent = `${relObj.term} →`;
           chip.addEventListener('click', () => { sfx.click(); openTermModal(relId); });
           relContainer.appendChild(chip);
@@ -2361,18 +2341,18 @@
         } else {
           const isCorrect = chosen === term.quiz.correct;
           badgeEl.textContent = isCorrect ? 'Correct' : 'Try again';
-          badgeEl.className = isCorrect ? 'text-xs font-semibold text-emerald-700' : 'text-xs font-semibold text-[#C9413A]';
+          badgeEl.className = isCorrect ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-semibold text-[#C9413A]';
           fbEl.textContent = isCorrect ? term.quiz.feedback : 'Not quite. Check the interactive lab on the left and try another choice.';
           fbEl.className = isCorrect
-            ? 'mt-2.5 text-xs leading-relaxed p-2.5 rounded-md bg-[#EDF5F0] text-[#1D5238] border border-[#BDD9C7]'
-            : 'mt-2.5 text-xs leading-relaxed p-2.5 rounded-md bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]';
+            ? 'mt-3 text-sm leading-relaxed p-3 rounded-md bg-[#EDF5F0] text-[#1D5238] border border-[#BDD9C7]'
+            : 'mt-3 text-sm leading-relaxed p-3 rounded-md bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]';
           fbEl.classList.remove('hidden');
         }
 
         term.quiz.options.forEach((optText, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          let cls = 'text-left px-3 py-2 rounded-md border text-xs font-medium transition cursor-pointer ';
+          let cls = 'text-left px-3.5 py-2.5 rounded-md border text-sm font-medium transition cursor-pointer ';
           if (chosen === idx) {
             cls += idx === term.quiz.correct
               ? 'bg-[#EDF5F0] border-emerald-600 text-[#1D5238] font-semibold'
@@ -2398,7 +2378,7 @@
       }
 
       // =========================================================================
-      // 12 INTERACTIVE LABS (Upgraded with ScrubField & SpecularButton)
+      // 12 INTERACTIVE LABS
       // =========================================================================
       function renderInteractiveLab(termId) {
         const stage = document.getElementById('interactiveStage');
@@ -2419,7 +2399,7 @@
         }
       }
 
-      // 1. MOSFET LAB (with ScrubField)
+      // 1. MOSFET LAB
       function renderMosfetLab(stage) {
         const vgs = state.labs.mosfet.vgs;
         const isOn = vgs >= 0.6;
@@ -2541,8 +2521,8 @@
               </svg>
             </div>
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs text-[#555B64]"><span class="font-semibold text-[#16181A]">Static Power:</span> <span class="font-mono-tech text-emerald-700 font-semibold ml-1">~0 nW</span></div>
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm text-[#555B64]"><span class="font-semibold text-[#16181A]">Static Power:</span> <span class="font-mono-tech text-emerald-700 font-semibold ml-1">~0 nW</span></div>
             <button id="cmosToggleBtn" type="button" class="spec-btn spec-sm"><span>Flip Input to ${inp === 0 ? '1 (HIGH)' : '0 (LOW)'}</span></button>
           </div>
         `;
@@ -2584,28 +2564,28 @@
               <rect x="366" y="53" width="42" height="36" rx="5" fill="#16181A"/>
               <text x="387" y="75" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF" font-family="IBM Plex Mono">${s.regOut}</text>
             </svg>
-            <div class="rounded-lg bg-[#16181A] text-[#E4E4E7] p-3 font-mono-tech text-xs leading-relaxed">
+            <div class="rounded-lg bg-[#16181A] text-[#E4E4E7] p-3.5 font-mono-tech text-sm leading-relaxed">
               <div class="${s.clockPulse ? 'text-[#93C5FD]' : 'text-[#A1A1AA]'}">always @(posedge clk) begin</div>
               <div class="pl-4 ${pendingDiff ? 'text-[#FCA5A5]' : 'text-[#6EE7B7]'}">reg_out &lt;= A ${opSym} B; <span class="text-[#71717A]">// pending: ${comb}, latched: ${s.regOut}</span></div>
               <div class="text-[#A1A1AA]">end</div>
             </div>
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <div class="flex items-center gap-1">
-                <span class="text-xs font-semibold">A:</span>
-                <button id="rtlDecA" type="button" class="w-6 h-6 rounded bg-[#F7F7F4] border border-[#E6E6E2] font-semibold text-xs cursor-pointer">-</button>
-                <span class="font-mono-tech text-xs font-semibold w-4 text-center">${s.a}</span>
-                <button id="rtlIncA" type="button" class="w-6 h-6 rounded bg-[#F7F7F4] border border-[#E6E6E2] font-semibold text-xs cursor-pointer">+</button>
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-semibold">A:</span>
+                <button id="rtlDecA" type="button" class="w-7 h-7 rounded bg-[#F7F7F4] border border-[#E6E6E2] font-semibold text-sm cursor-pointer">-</button>
+                <span class="font-mono-tech text-sm font-semibold w-5 text-center">${s.a}</span>
+                <button id="rtlIncA" type="button" class="w-7 h-7 rounded bg-[#F7F7F4] border border-[#E6E6E2] font-semibold text-sm cursor-pointer">+</button>
               </div>
-              <div class="flex items-center gap-1">
-                <span class="text-xs font-semibold">B:</span>
-                <button id="rtlDecB" type="button" class="w-6 h-6 rounded bg-[#F7F7F4] border border-[#E6E6E2] font-semibold text-xs cursor-pointer">-</button>
-                <span class="font-mono-tech text-xs font-semibold w-4 text-center">${s.b}</span>
-                <button id="rtlIncB" type="button" class="w-6 h-6 rounded bg-[#F7F7F4] border border-[#E6E6E2] font-semibold text-xs cursor-pointer">+</button>
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-semibold">B:</span>
+                <button id="rtlDecB" type="button" class="w-7 h-7 rounded bg-[#F7F7F4] border border-[#E6E6E2] font-semibold text-sm cursor-pointer">-</button>
+                <span class="font-mono-tech text-sm font-semibold w-5 text-center">${s.b}</span>
+                <button id="rtlIncB" type="button" class="w-7 h-7 rounded bg-[#F7F7F4] border border-[#E6E6E2] font-semibold text-sm cursor-pointer">+</button>
               </div>
               <div class="inline-flex rounded-md bg-[#F7F7F4] p-0.5 border border-[#E6E6E2]">
-                ${['ADD', 'XOR', 'AND'].map(op => `<button type="button" data-rtl-op="${op}" class="px-2 py-1 rounded text-[10px] font-mono-tech font-semibold cursor-pointer ${s.op === op ? 'bg-[#16181A] text-white' : 'text-[#555B64]'}">${op}</button>`).join('')}
+                ${['ADD', 'XOR', 'AND'].map(op => `<button type="button" data-rtl-op="${op}" class="px-2.5 py-1 rounded text-xs font-mono-tech font-semibold cursor-pointer ${s.op === op ? 'bg-[#16181A] text-white' : 'text-[#555B64]'}">${op}</button>`).join('')}
               </div>
             </div>
             <button id="rtlPulseBtn" type="button" class="spec-btn spec-sm spec-accent"><span>Pulse Clock (&uarr;)</span></button>
@@ -2654,14 +2634,14 @@
           <div class="w-full space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">
-                ${steps.map((st, idx) => `<button type="button" data-eda-step="${idx}" class="px-2.5 py-1 rounded-md text-[11px] font-medium border transition cursor-pointer ${idx === cur ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#555B64] border-[#E6E6E2] hover:border-[#16181A]'}">${st.name}</button>`).join('')}
+                ${steps.map((st, idx) => `<button type="button" data-eda-step="${idx}" class="px-2.5 py-1.5 rounded-md text-xs font-medium border transition cursor-pointer ${idx === cur ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#555B64] border-[#E6E6E2] hover:border-[#16181A]'}">${st.name}</button>`).join('')}
               </div>
-              <span class="font-mono-tech text-[11px] text-[#555B64]">${steps[cur].metric}</span>
+              <span class="font-mono-tech text-xs text-[#555B64]">${steps[cur].metric}</span>
             </div>
             <svg viewBox="0 0 420 184" class="w-full h-auto bg-white rounded-lg border border-[#E6E6E2]">${visualSvg}</svg>
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 flex items-center justify-between gap-3">
-            <p class="text-xs text-[#555B64] leading-snug"><strong class="text-[#16181A]">${steps[cur].name}:</strong> ${steps[cur].desc}</p>
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 flex items-center justify-between gap-3">
+            <p class="text-sm text-[#555B64] leading-snug"><strong class="text-[#16181A]">${steps[cur].name}:</strong> ${steps[cur].desc}</p>
             <button id="edaPlayBtn" type="button" class="spec-btn spec-sm shrink-0"><span>${state.labs.eda.playing ? 'Pause' : 'Play Flow'}</span></button>
           </div>
         `;
@@ -2689,21 +2669,21 @@
         const m = modes[cur];
         stage.innerHTML = `
           <div class="w-full space-y-3">
-            <div class="flex flex-wrap gap-1.5">
-              ${Object.keys(modes).map(k => `<button type="button" data-asic-mode="${k}" class="px-3 py-1.5 rounded-md text-xs font-medium border transition cursor-pointer ${k === cur ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#555B64] border-[#E6E6E2] hover:border-[#16181A]'}">${modes[k].label}</button>`).join('')}
+            <div class="flex flex-wrap gap-2">
+              ${Object.keys(modes).map(k => `<button type="button" data-asic-mode="${k}" class="px-3.5 py-1.5 rounded-md text-sm font-medium border transition cursor-pointer ${k === cur ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#555B64] border-[#E6E6E2] hover:border-[#16181A]'}">${modes[k].label}</button>`).join('')}
             </div>
-            <div class="bg-[#16181A] rounded-lg p-3 space-y-2.5 text-white">
-              <div class="flex items-center justify-between text-[10px] font-mono-tech"><span class="text-[#93C5FD]">ASIC: 4 PARALLEL LANES</span><span class="text-[#A1A1AA]">${m.label}</span></div>
+            <div class="bg-[#16181A] rounded-lg p-3.5 space-y-2.5 text-white">
+              <div class="flex items-center justify-between text-xs font-mono-tech"><span class="text-[#93C5FD]">ASIC: 4 PARALLEL LANES</span><span class="text-[#A1A1AA]">${m.label}</span></div>
               <svg viewBox="0 0 360 44" class="w-full h-10"><line x1="10" y1="10" x2="340" y2="10" stroke="#2E3238" stroke-width="4" stroke-linecap="round"/><line x1="10" y1="22" x2="340" y2="22" stroke="#2E3238" stroke-width="4" stroke-linecap="round"/><line x1="10" y1="34" x2="340" y2="34" stroke="#2E3238" stroke-width="4" stroke-linecap="round"/><rect x="20" y="6" width="22" height="8" rx="4" fill="#34D399" class="packet-fast"/><rect x="130" y="6" width="22" height="8" rx="4" fill="#34D399" class="packet-fast"/><rect x="50" y="18" width="22" height="8" rx="4" fill="#60A5FA" class="packet-fast"/><rect x="170" y="18" width="22" height="8" rx="4" fill="#60A5FA" class="packet-fast"/><rect x="30" y="30" width="22" height="8" rx="4" fill="#34D399" class="packet-fast"/><rect x="150" y="30" width="22" height="8" rx="4" fill="#34D399" class="packet-fast"/></svg>
-              <div class="text-[10px] font-mono-tech text-[#FCA5A5]">GENERAL CPU: 1 SERIAL LANE</div>
+              <div class="text-xs font-mono-tech text-[#FCA5A5]">GENERAL CPU: 1 SERIAL LANE</div>
               <svg viewBox="0 0 360 18" class="w-full h-4"><line x1="10" y1="9" x2="340" y2="9" stroke="#2E3238" stroke-width="4" stroke-linecap="round"/><rect x="20" y="5" width="22" height="8" rx="4" fill="#E85D4A" class="packet-slow"/></svg>
             </div>
             <div class="grid grid-cols-2 gap-3">
-              <div class="bg-white border border-[#1E5090] rounded-lg p-3"><div class="text-xs font-semibold text-[#1E5090] mb-2">Custom ASIC</div><div class="space-y-1.5 text-xs"><div class="flex justify-between"><span>Speed</span><span class="font-mono-tech font-semibold">${m.asicSpeed}%</span></div><div class="h-1.5 bg-[#E6E6E2] rounded-full overflow-hidden"><div class="h-full bg-[#1E5090]" style="width:${m.asicSpeed}%"></div></div><div class="flex justify-between"><span>Power</span><span class="font-mono-tech font-semibold text-emerald-700">${m.asicPower}%</span></div></div></div>
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-3"><div class="text-xs font-semibold text-[#555B64] mb-2">General CPU</div><div class="space-y-1.5 text-xs"><div class="flex justify-between"><span>Speed</span><span class="font-mono-tech font-semibold">${m.cpuSpeed}%</span></div><div class="h-1.5 bg-[#E6E6E2] rounded-full overflow-hidden"><div class="h-full bg-[#838992]" style="width:${m.cpuSpeed}%"></div></div><div class="flex justify-between"><span>Power</span><span class="font-mono-tech font-semibold text-[#C9413A]">${m.cpuPower}%</span></div></div></div>
+              <div class="bg-white border border-[#1E5090] rounded-lg p-3.5"><div class="text-sm font-semibold text-[#1E5090] mb-2">Custom ASIC</div><div class="space-y-1.5 text-sm"><div class="flex justify-between"><span>Speed</span><span class="font-mono-tech font-semibold">${m.asicSpeed}%</span></div><div class="h-1.5 bg-[#E6E6E2] rounded-full overflow-hidden"><div class="h-full bg-[#1E5090]" style="width:${m.asicSpeed}%"></div></div><div class="flex justify-between"><span>Power</span><span class="font-mono-tech font-semibold text-emerald-700">${m.asicPower}%</span></div></div></div>
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-3.5"><div class="text-sm font-semibold text-[#555B64] mb-2">General CPU</div><div class="space-y-1.5 text-sm"><div class="flex justify-between"><span>Speed</span><span class="font-mono-tech font-semibold">${m.cpuSpeed}%</span></div><div class="h-1.5 bg-[#E6E6E2] rounded-full overflow-hidden"><div class="h-full bg-[#838992]" style="width:${m.cpuSpeed}%"></div></div><div class="flex justify-between"><span>Power</span><span class="font-mono-tech font-semibold text-[#C9413A]">${m.cpuPower}%</span></div></div></div>
             </div>
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 text-xs text-[#555B64]"><strong class="text-[#16181A]">Why:</strong> ${m.note}</div>
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 text-sm text-[#555B64]"><strong class="text-[#16181A]">Why:</strong> ${m.note}</div>
         `;
         stage.querySelectorAll('[data-asic-mode]').forEach(btn => {
           btn.addEventListener('click', () => { sfx.click(); state.labs.asic.workload = btn.getAttribute('data-asic-mode'); markLabInteracted('asic'); renderAsicLab(stage); });
@@ -2734,21 +2714,21 @@
               <circle cx="380" cy="113" r="24" fill="${outVal ? '#FEF2F2' : '#F7F7F4'}" stroke="${outVal ? '#C9413A' : '#94A3B8'}" stroke-width="2"/><text x="380" y="110" text-anchor="middle" font-size="9" font-weight="600" fill="#555B64">LED</text><text x="380" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="${outVal ? '#C9413A' : '#838992'}" font-family="IBM Plex Mono">${outVal ? 'ON' : 'OFF'}</text>
             </svg>
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 space-y-2.5">
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <button id="fpgaToggleA" type="button" class="px-2.5 py-1 rounded-md text-xs font-mono-tech font-semibold border border-[#E6E6E2] bg-[#F7F7F4] cursor-pointer">A: ${s.inA}</button>
-                <button id="fpgaToggleB" type="button" class="px-2.5 py-1 rounded-md text-xs font-mono-tech font-semibold border border-[#E6E6E2] bg-[#F7F7F4] cursor-pointer">B: ${s.inB}</button>
-                <button id="fpgaToggleC" type="button" class="px-2.5 py-1 rounded-md text-xs font-mono-tech font-semibold border border-[#E6E6E2] bg-[#F7F7F4] cursor-pointer">C: ${s.inC}</button>
+                <button id="fpgaToggleA" type="button" class="px-3 py-1.5 rounded-md text-xs font-mono-tech font-semibold border border-[#E6E6E2] bg-[#F7F7F4] cursor-pointer">A: ${s.inA}</button>
+                <button id="fpgaToggleB" type="button" class="px-3 py-1.5 rounded-md text-xs font-mono-tech font-semibold border border-[#E6E6E2] bg-[#F7F7F4] cursor-pointer">B: ${s.inB}</button>
+                <button id="fpgaToggleC" type="button" class="px-3 py-1.5 rounded-md text-xs font-mono-tech font-semibold border border-[#E6E6E2] bg-[#F7F7F4] cursor-pointer">C: ${s.inC}</button>
               </div>
               <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-semibold text-[#1E5090]">LUT 1:</span>
-                ${gates.map(g => `<button type="button" data-lut1="${g}" class="px-2 py-1 rounded text-[10px] font-mono-tech font-semibold border cursor-pointer ${s.lut1 === g ? 'bg-[#1E5090] text-white border-[#1E5090]' : 'bg-white border-[#E6E6E2]'}">${g}</button>`).join('')}
+                <span class="text-xs font-semibold text-[#1E5090]">LUT 1:</span>
+                ${gates.map(g => `<button type="button" data-lut1="${g}" class="px-2.5 py-1 rounded text-xs font-mono-tech font-semibold border cursor-pointer ${s.lut1 === g ? 'bg-[#1E5090] text-white border-[#1E5090]' : 'bg-white border-[#E6E6E2]'}">${g}</button>`).join('')}
               </div>
             </div>
             <div class="flex items-center justify-end gap-1.5">
-              <span class="text-[10px] font-semibold text-[#16181A]">LUT 2:</span>
-              ${gates.map(g => `<button type="button" data-lut2="${g}" class="px-2 py-1 rounded text-[10px] font-mono-tech font-semibold border cursor-pointer ${s.lut2 === g ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white border-[#E6E6E2]'}">${g}</button>`).join('')}
+              <span class="text-xs font-semibold text-[#16181A]">LUT 2:</span>
+              ${gates.map(g => `<button type="button" data-lut2="${g}" class="px-2.5 py-1 rounded text-xs font-mono-tech font-semibold border cursor-pointer ${s.lut2 === g ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white border-[#E6E6E2]'}">${g}</button>`).join('')}
             </div>
           </div>
         `;
@@ -2784,21 +2764,21 @@
           <div class="w-full space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
-                ${Object.keys(scenarios).map(k => `<button type="button" data-soc-sc="${k}" class="px-2.5 py-1 rounded-md text-xs font-medium border transition cursor-pointer ${s.scenario === k ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#16181A] border-[#E6E6E2]'}">${scenarios[k].label}</button>`).join('')}
+                ${Object.keys(scenarios).map(k => `<button type="button" data-soc-sc="${k}" class="px-3 py-1.5 rounded-md text-sm font-medium border transition cursor-pointer ${s.scenario === k ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#16181A] border-[#E6E6E2]'}">${scenarios[k].label}</button>`).join('')}
               </div>
-              <div class="flex items-center gap-2 font-mono-tech text-[11px] font-semibold">
-                <span class="px-2 py-0.5 rounded bg-[#16181A] text-white">${totalWatts}W</span>
-                <span class="px-2 py-0.5 rounded bg-white text-[#555B64] border border-[#E6E6E2]">${tempC}&deg;C</span>
+              <div class="flex items-center gap-2 font-mono-tech text-xs font-semibold">
+                <span class="px-2.5 py-1 rounded bg-[#16181A] text-white">${totalWatts}W</span>
+                <span class="px-2.5 py-1 rounded bg-white text-[#555B64] border border-[#E6E6E2]">${tempC}&deg;C</span>
               </div>
             </div>
-            <div class="bg-[#16181A] rounded-lg p-3 grid grid-cols-3 gap-2.5">
+            <div class="bg-[#16181A] rounded-lg p-3.5 grid grid-cols-3 gap-2.5">
               ${blocks.map(b => {
                 const isActive = activeSet.includes(b.id);
-                return `<button type="button" data-soc-block="${b.id}" class="p-3 rounded-md border text-left transition cursor-pointer ${isActive ? '' : 'opacity-45 hover:opacity-85'}" style="background:${isActive ? b.bg : '#272A30'};border-color:${isActive ? b.color : '#3F434A'};"><div class="font-mono-tech text-[10px] font-semibold uppercase" style="color:${isActive ? b.color : '#A1A1AA'};">${isActive ? 'ACTIVE' : 'IDLE'}</div><div class="text-xs sm:text-sm font-semibold mt-0.5 ${isActive ? 'text-[#16181A]' : 'text-white'}">${b.name}</div></button>`;
+                return `<button type="button" data-soc-block="${b.id}" class="p-3.5 rounded-md border text-left transition cursor-pointer ${isActive ? '' : 'opacity-45 hover:opacity-85'}" style="background:${isActive ? b.bg : '#272A30'};border-color:${isActive ? b.color : '#3F434A'};"><div class="font-mono-tech text-[11px] font-semibold uppercase" style="color:${isActive ? b.color : '#A1A1AA'};">${isActive ? 'ACTIVE' : 'IDLE'}</div><div class="text-sm sm:text-base font-semibold mt-0.5 ${isActive ? 'text-[#16181A]' : 'text-white'}">${b.name}</div></button>`;
               }).join('')}
             </div>
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 text-xs text-[#555B64]">
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 text-sm text-[#555B64]">
             ${s.scenario ? `<strong class="text-[#16181A]">${scenarios[s.scenario].label}:</strong> On-chip bus linking <span class="font-semibold text-[#1E5090]">${scenarios[s.scenario].active.map(id => blocks.find(b => b.id === id).name).join(' + ')}</span>.` : `<strong class="text-[#16181A]">${infoBlock.name}:</strong> ${infoBlock.desc}`}
           </div>
         `;
@@ -2817,11 +2797,11 @@
         ];
         const allPass = s.timing && s.drc && s.lvs && s.power;
         stage.innerHTML = `
-          <div class="w-full space-y-2">
-            ${checks.map(c => `<button type="button" data-to-key="${c.key}" class="w-full text-left p-3 rounded-lg border bg-white flex items-center justify-between gap-3 transition cursor-pointer ${s[c.key] ? 'border-emerald-600 bg-[#EDF5F0]/60' : 'border-[#E6E6E2] hover:border-[#16181A]'}"><div><div class="text-xs font-semibold text-[#16181A]">${c.label}</div><div class="text-[11px] text-[#555B64]">${c.sub}</div></div><span class="px-2.5 py-1 rounded font-mono-tech text-[11px] font-semibold shrink-0 ${s[c.key] ? 'bg-[#2D8A5B] text-white' : 'bg-[#F7F7F4] text-[#555B64] border border-[#E6E6E2]'}">${s[c.key] ? 'PASS' : 'RUN'}</span></button>`).join('')}
+          <div class="w-full space-y-2.5">
+            ${checks.map(c => `<button type="button" data-to-key="${c.key}" class="w-full text-left p-3.5 rounded-lg border bg-white flex items-center justify-between gap-3 transition cursor-pointer ${s[c.key] ? 'border-emerald-600 bg-[#EDF5F0]/60' : 'border-[#E6E6E2] hover:border-[#16181A]'}"><div><div class="text-sm font-semibold text-[#16181A]">${c.label}</div><div class="text-xs text-[#555B64] mt-0.5">${c.sub}</div></div><span class="px-3 py-1 rounded font-mono-tech text-xs font-semibold shrink-0 ${s[c.key] ? 'bg-[#2D8A5B] text-white' : 'bg-[#F7F7F4] text-[#555B64] border border-[#E6E6E2]'}">${s[c.key] ? 'PASS' : 'RUN'}</span></button>`).join('')}
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 flex items-center justify-between gap-3">
-            <div class="text-xs text-[#555B64]">${s.sent ? '<span class="font-semibold text-emerald-700">GDSII transmitted.</span> Mask fabrication has started.' : allPass ? '<span class="font-semibold text-[#16181A]">All 4 signoff checks passed.</span>' : 'Complete all 4 checks to unlock Tape-Out.'}</div>
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 flex items-center justify-between gap-3">
+            <div class="text-sm text-[#555B64]">${s.sent ? '<span class="font-semibold text-emerald-700">GDSII transmitted.</span> Mask fabrication has started.' : allPass ? '<span class="font-semibold text-[#16181A]">All 4 signoff checks passed.</span>' : 'Complete all 4 checks to unlock Tape-Out.'}</div>
             <button id="toSendBtn" type="button" class="spec-btn spec-sm ${allPass ? 'spec-accent' : ''} shrink-0" ${allPass ? '' : 'disabled'}><span>${s.sent ? 'Taped Out' : 'Tape-Out GDSII'}</span></button>
           </div>
         `;
@@ -2832,7 +2812,7 @@
         if (sendBtn && allPass) sendBtn.addEventListener('click', () => { s.sent = true; sfx.fanfare(); fireConfetti(); showToast('Tape-Out complete. GDSII sent to foundry.'); renderTapeoutLab(stage); });
       }
 
-      // 9. WAFER LAB (with ScrubField)
+      // 9. WAFER LAB
       function renderWaferLab(stage) {
         const dieMm = state.labs.wafer.dieMm;
         const waferR = 92, scale = waferR / 150, step = dieMm * scale, cx = 110, cy = 110;
@@ -2858,7 +2838,7 @@
 
         stage.innerHTML = `
           <div class="w-full flex flex-col sm:flex-row items-center gap-4">
-            <svg viewBox="0 0 220 220" class="w-52 h-52 shrink-0 bg-white rounded-lg border border-[#E6E6E2]">
+            <svg viewBox="0 0 220 220" class="w-56 h-56 shrink-0 bg-white rounded-lg border border-[#E6E6E2]">
               <defs><clipPath id="waferClip"><circle cx="110" cy="110" r="92"/></clipPath></defs>
               <circle cx="110" cy="110" r="92" fill="#FAFAF8" stroke="#16181A" stroke-width="1.6"/>
               <g clip-path="url(#waferClip)">${rects}</g>
@@ -2866,13 +2846,13 @@
             </svg>
             <div class="flex-1 w-full space-y-3">
               <div class="grid grid-cols-3 gap-2">
-                <div class="bg-white border border-[#E6E6E2] rounded-lg p-2.5"><div class="text-[10px] text-[#838992]">Full dies</div><div class="font-mono-tech text-xl font-semibold text-[#1E5090]">${fullDies}</div></div>
-                <div class="bg-white border border-[#E6E6E2] rounded-lg p-2.5"><div class="text-[10px] text-[#838992]">Edge scrap</div><div class="font-mono-tech text-xl font-semibold text-[#838992]">${partialDies}</div></div>
-                <div class="bg-white border border-[#E6E6E2] rounded-lg p-2.5"><div class="text-[10px] text-[#838992]">Est. / die</div><div class="font-mono-tech text-xl font-semibold text-[#16181A]">$${costPerDie}</div></div>
+                <div class="bg-white border border-[#E6E6E2] rounded-lg p-3"><div class="text-xs text-[#838992]">Full dies</div><div class="font-mono-tech text-2xl font-semibold text-[#1E5090]">${fullDies}</div></div>
+                <div class="bg-white border border-[#E6E6E2] rounded-lg p-3"><div class="text-xs text-[#838992]">Edge scrap</div><div class="font-mono-tech text-2xl font-semibold text-[#838992]">${partialDies}</div></div>
+                <div class="bg-white border border-[#E6E6E2] rounded-lg p-3"><div class="text-xs text-[#838992]">Est. / die</div><div class="font-mono-tech text-2xl font-semibold text-[#16181A]">$${costPerDie}</div></div>
               </div>
-              <div class="bg-white border border-[#E6E6E2] rounded-lg p-3 space-y-2">
+              <div class="bg-white border border-[#E6E6E2] rounded-lg p-3.5 space-y-2">
                 <div id="waferScrubMount"></div>
-                <div class="text-[11px] text-[#555B64]">
+                <div class="text-xs text-[#555B64]">
                   ${state.labs.wafer.selectedDie ? `Selected coordinate: <strong class="font-mono-tech text-[#1E5090]">(${state.labs.wafer.selectedDie})</strong>` : 'Click any die on the wafer to inspect its coordinate.'}
                 </div>
               </div>
@@ -2899,10 +2879,10 @@
         stage.innerHTML = `
           <div class="w-full space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap gap-1">${steps.map((st, idx) => `<button type="button" data-litho-step="${idx}" class="px-2 py-1 rounded-md text-[11px] font-medium border transition cursor-pointer ${idx === cur ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#555B64] border-[#E6E6E2]'}">${st.name}</button>`).join('')}</div>
+              <div class="flex flex-wrap gap-1.5">${steps.map((st, idx) => `<button type="button" data-litho-step="${idx}" class="px-2.5 py-1.5 rounded-md text-xs font-medium border transition cursor-pointer ${idx === cur ? 'bg-[#16181A] text-white border-[#16181A]' : 'bg-white text-[#555B64] border-[#E6E6E2]'}">${st.name}</button>`).join('')}</div>
               <div class="inline-flex rounded-md bg-white p-0.5 border border-[#E6E6E2]">
-                <button id="lithoEuvBtn" type="button" class="px-2 py-1 rounded text-[10px] font-mono-tech font-semibold cursor-pointer ${isEuv ? 'bg-[#1E5090] text-white' : 'text-[#555B64]'}">13.5nm EUV</button>
-                <button id="lithoDuvBtn" type="button" class="px-2 py-1 rounded text-[10px] font-mono-tech font-semibold cursor-pointer ${!isEuv ? 'bg-[#16181A] text-white' : 'text-[#555B64]'}">193nm DUV</button>
+                <button id="lithoEuvBtn" type="button" class="px-2.5 py-1 rounded text-xs font-mono-tech font-semibold cursor-pointer ${isEuv ? 'bg-[#1E5090] text-white' : 'text-[#555B64]'}">13.5nm EUV</button>
+                <button id="lithoDuvBtn" type="button" class="px-2.5 py-1 rounded text-xs font-mono-tech font-semibold cursor-pointer ${!isEuv ? 'bg-[#16181A] text-white' : 'text-[#555B64]'}">193nm DUV</button>
               </div>
             </div>
             <svg viewBox="0 0 420 185" class="w-full h-auto bg-white rounded-lg border border-[#E6E6E2]">
@@ -2914,8 +2894,8 @@
               <text x="210" y="164" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF" font-family="IBM Plex Mono">SILICON WAFER</text>
             </svg>
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 flex items-center justify-between gap-3">
-            <p class="text-xs text-[#555B64] leading-snug"><strong class="text-[#16181A]">${steps[cur].name}:</strong> ${steps[cur].desc}</p>
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 flex items-center justify-between gap-3">
+            <p class="text-sm text-[#555B64] leading-snug"><strong class="text-[#16181A]">${steps[cur].name}:</strong> ${steps[cur].desc}</p>
             <button id="lithoPlayBtn" type="button" class="spec-btn spec-sm shrink-0"><span>${s.playing ? 'Pause' : 'Play Steps'}</span></button>
           </div>
         `;
@@ -2929,7 +2909,7 @@
         });
       }
 
-      // 11. YIELD LAB (with ScrubField)
+      // 11. YIELD LAB
       function renderYieldLab(stage) {
         const s = state.labs.yield;
         const dies = [];
@@ -2945,16 +2925,16 @@
 
         stage.innerHTML = `
           <div class="w-full flex flex-col sm:flex-row items-center gap-4">
-            <svg viewBox="0 0 220 220" class="w-52 h-52 shrink-0 bg-white rounded-lg border border-[#E6E6E2]">
+            <svg viewBox="0 0 220 220" class="w-56 h-56 shrink-0 bg-white rounded-lg border border-[#E6E6E2]">
               <circle cx="110" cy="110" r="98" fill="#FAFAF8" stroke="#16181A" stroke-width="1.6"/>${cellsSvg}
             </svg>
             <div class="flex-1 w-full space-y-2.5">
               <div class="grid grid-cols-3 gap-2">
-                <div class="bg-white border border-[#E6E6E2] rounded-lg p-2.5 text-center"><div class="text-[10px] text-[#838992]">Yield</div><div class="font-mono-tech text-xl font-semibold ${yieldPct >= 80 ? 'text-emerald-700' : yieldPct >= 60 ? 'text-amber-700' : 'text-[#C9413A]'}">${yieldPct}%</div></div>
-                <div class="bg-white border border-[#E6E6E2] rounded-lg p-2.5 text-center"><div class="text-[10px] text-[#838992]">Good</div><div class="font-mono-tech text-xl font-semibold text-emerald-700">${goodCount}</div></div>
-                <div class="bg-white border border-[#E6E6E2] rounded-lg p-2.5 text-center"><div class="text-[10px] text-[#838992]">Defects</div><div class="font-mono-tech text-xl font-semibold text-[#C9413A]">${badCount}</div></div>
+                <div class="bg-white border border-[#E6E6E2] rounded-lg p-3 text-center"><div class="text-xs text-[#838992]">Yield</div><div class="font-mono-tech text-2xl font-semibold ${yieldPct >= 80 ? 'text-emerald-700' : yieldPct >= 60 ? 'text-amber-700' : 'text-[#C9413A]'}">${yieldPct}%</div></div>
+                <div class="bg-white border border-[#E6E6E2] rounded-lg p-3 text-center"><div class="text-xs text-[#838992]">Good</div><div class="font-mono-tech text-2xl font-semibold text-emerald-700">${goodCount}</div></div>
+                <div class="bg-white border border-[#E6E6E2] rounded-lg p-3 text-center"><div class="text-xs text-[#838992]">Defects</div><div class="font-mono-tech text-2xl font-semibold text-[#C9413A]">${badCount}</div></div>
               </div>
-              <div class="bg-[#16181A] text-white rounded-lg p-3 flex items-center justify-between"><span class="text-xs text-[#A1A1AA]">Wafer revenue ($220/die)</span><span class="font-mono-tech text-sm font-semibold text-[#6EE7B7]">$${waferRevenue.toLocaleString()}</span></div>
+              <div class="bg-[#16181A] text-white rounded-lg p-3.5 flex items-center justify-between"><span class="text-sm text-[#A1A1AA]">Wafer revenue ($220/die)</span><span class="font-mono-tech text-base font-semibold text-[#6EE7B7]">$${waferRevenue.toLocaleString()}</span></div>
               <div id="yieldScrubMount"></div>
               <div class="flex gap-2">
                 <button id="yieldDropBtn" type="button" class="spec-btn spec-sm spec-warm flex-1"><span>Drop Dust</span></button>
@@ -3003,8 +2983,8 @@
           <div class="w-full space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="inline-flex rounded-md bg-white p-0.5 border border-[#E6E6E2]">
-                <button id="pkgFlipBtn" type="button" class="px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer ${s.style === 'flipchip' ? 'bg-[#16181A] text-white' : 'text-[#555B64]'}">Flip-Chip</button>
-                <button id="pkgWireBtn" type="button" class="px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer ${s.style === 'wirebond' ? 'bg-[#16181A] text-white' : 'text-[#555B64]'}">Wire-Bond</button>
+                <button id="pkgFlipBtn" type="button" class="px-3 py-1.5 rounded text-xs font-medium cursor-pointer ${s.style === 'flipchip' ? 'bg-[#16181A] text-white' : 'text-[#555B64]'}">Flip-Chip</button>
+                <button id="pkgWireBtn" type="button" class="px-3 py-1.5 rounded text-xs font-medium cursor-pointer ${s.style === 'wirebond' ? 'bg-[#16181A] text-white' : 'text-[#555B64]'}">Wire-Bond</button>
               </div>
               <button id="pkgThermalBtn" type="button" class="spec-btn spec-sm ${s.stressTest ? 'spec-warm' : 'spec-light'}"><span>${s.stressTest ? 'Thermal Load: ON' : 'Run Thermal Test'}</span></button>
             </div>
@@ -3017,7 +2997,7 @@
               <g data-pkg-layer="bga" class="cursor-pointer"><rect x="55" y="140" width="310" height="28" fill="transparent"/>${[80, 112, 144, 176, 210, 244, 276, 308, 340].map(cx => `<circle cx="${cx}" cy="152" r="7.5" fill="${s.selectedLayer === 'bga' ? '#1E5090' : '#94A3B8'}"/>`).join('')}<text x="210" y="182" text-anchor="middle" font-size="10" fill="#555B64">BGA Solder Balls &rarr; Connects to Motherboard</text></g>
             </svg>
           </div>
-          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3 text-xs text-[#555B64]"><strong class="text-[#16181A]">${activeLayer.title}:</strong> ${activeLayer.desc}</div>
+          <div class="mt-3 bg-white border border-[#E6E6E2] rounded-lg p-3.5 text-sm text-[#555B64]"><strong class="text-[#16181A]">${activeLayer.title}:</strong> ${activeLayer.desc}</div>
         `;
         stage.querySelector('#pkgFlipBtn').addEventListener('click', () => { sfx.click(); s.style = 'flipchip'; markLabInteracted('packaging'); renderPackagingLab(stage); });
         stage.querySelector('#pkgWireBtn').addEventListener('click', () => { sfx.click(); s.style = 'wirebond'; markLabInteracted('packaging'); renderPackagingLab(stage); });
