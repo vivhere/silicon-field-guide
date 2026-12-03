@@ -37,7 +37,8 @@
     }
 
     /* =========================================================================
-       TARGET CURSOR (Spinning 4-Corner Reticle with Parallax, MatchRadius, Label)
+       TARGET CURSOR (Active ONLY on the main Glossary page; disabled inside
+       modals and other views so inner tools use the standard system cursor)
     ========================================================================= */
     @media (hover: hover) and (pointer: fine) {
       body.tc-hide-cursor,
@@ -1011,14 +1012,16 @@
       'use strict';
 
       // =========================================================================
-      // TARGET CURSOR ENGINE
-      // (size=36, cornerSize=12, thickness=3, padding=6, dotSize=4,
-      //  spinDuration=2, hoverDuration=0.2, parallaxOn, matchRadius, showLabel,
-      //  clickEffect, hideDefaultCursor, blendMode=difference)
+      // TARGET CURSOR ENGINE (Main Glossary Page Only)
+      // Automatically disables inside Term Lab modals and inner tabs
+      // (Lifecycle Flow, Chip Factory Game, Leaderboard) so those use the
+      // standard system cursor.
       // =========================================================================
+      let targetCursor = { sync() {} };
+
       function initTargetCursor() {
         const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        if (!isFinePointer) return;
+        if (!isFinePointer) return { sync() {} };
 
         const root = document.getElementById('targetCursorRoot');
         const box = document.getElementById('tcBox');
@@ -1026,20 +1029,53 @@
         const labelWrap = document.getElementById('tcLabelWrap');
         const labelPill = document.getElementById('tcLabelPill');
         const corners = box.querySelectorAll('.tc-corner');
-        if (!root || !box || !dot) return;
-
-        document.body.classList.add('tc-hide-cursor');
+        if (!root || !box || !dot) return { sync() {} };
 
         const BASE_SIZE = 36;
         const PADDING = 6;
 
+        let enabled = false;
         let mouseX = -100, mouseY = -100;
         let boxX = -100, boxY = -100;
         let activeTarget = null;
         let isVisible = false;
         let clickScale = 1;
 
+        function resetVisuals() {
+          isVisible = false;
+          activeTarget = null;
+          clickScale = 1;
+          root.classList.remove('tc-visible', 'tc-locked', 'tc-clicking');
+          labelWrap.classList.remove('tc-label-show');
+          box.style.width = `${BASE_SIZE}px`;
+          box.style.height = `${BASE_SIZE}px`;
+          box.style.marginLeft = `${-BASE_SIZE / 2}px`;
+          box.style.marginTop = `${-BASE_SIZE / 2}px`;
+          box.style.setProperty('--tc-rad', '2px');
+          corners.forEach(c => { c.style.transform = ''; });
+        }
+
+        function sync() {
+          const shouldEnable = state.viewMode === 'grid' && !state.activeTermId;
+          if (shouldEnable === enabled) return;
+          enabled = shouldEnable;
+          if (enabled) {
+            document.body.classList.add('tc-hide-cursor');
+            if (mouseX >= 0 && mouseY >= 0) {
+              isVisible = true;
+              boxX = mouseX;
+              boxY = mouseY;
+              root.classList.add('tc-visible');
+              updateTargetFromPoint(mouseX, mouseY);
+            }
+          } else {
+            document.body.classList.remove('tc-hide-cursor');
+            resetVisuals();
+          }
+        }
+
         function updateTargetFromPoint(x, y) {
+          if (!enabled) return;
           const el = document.elementFromPoint(x, y);
           const candidate = el ? el.closest('.cursor-target') : null;
           if (candidate !== activeTarget) {
@@ -1073,6 +1109,7 @@
         document.addEventListener('pointermove', (e) => {
           mouseX = e.clientX;
           mouseY = e.clientY;
+          if (!enabled) return;
           if (!isVisible) {
             isVisible = true;
             boxX = mouseX;
@@ -1083,25 +1120,24 @@
         }, { passive: true });
 
         document.addEventListener('pointerdown', () => {
+          if (!enabled) return;
           root.classList.add('tc-clicking');
           clickScale = 0.86;
         });
         document.addEventListener('pointerup', () => {
+          if (!enabled) return;
           root.classList.remove('tc-clicking');
           clickScale = 1;
         });
         document.addEventListener('pointerleave', () => {
-          isVisible = false;
-          activeTarget = null;
-          root.classList.remove('tc-visible', 'tc-locked');
-          labelWrap.classList.remove('tc-label-show');
+          resetVisuals();
         });
         window.addEventListener('scroll', () => {
-          if (isVisible) updateTargetFromPoint(mouseX, mouseY);
+          if (enabled && isVisible) updateTargetFromPoint(mouseX, mouseY);
         }, { passive: true });
 
         function tick() {
-          if (isVisible) {
+          if (enabled && isVisible) {
             dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
 
             let targetX = mouseX;
@@ -1142,6 +1178,9 @@
           requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
+
+        sync();
+        return { sync };
       }
 
       // =========================================================================
@@ -2468,6 +2507,8 @@
           renderGameView();
         }
         if (mode === 'board') renderLeaderboardView();
+
+        targetCursor.sync();
       }
 
       // =========================================================================
@@ -3110,6 +3151,8 @@
 
         clearLabTimer();
         state.activeTermId = termId;
+        targetCursor.sync();
+
         if (!state.exploredIds.has(termId)) {
           state.exploredIds.add(termId);
           addXp(25, `Explored ${term.term}`);
@@ -3166,6 +3209,7 @@
         state.activeTermId = null;
         document.getElementById('termModal').classList.add('hidden');
         document.body.style.overflow = '';
+        targetCursor.sync();
       }
 
       function navigateTerm(delta) {
@@ -3926,7 +3970,7 @@
       });
 
       // Initialize
-      initTargetCursor();
+      targetCursor = initTargetCursor();
       mountTechText(document.getElementById('techTextHero'), 'Interactive Semiconductor Glossary');
       updateProgressUI();
       renderCategoryPills();
